@@ -1,0 +1,91 @@
+.page-title {
+  margin-bottom: 30px;
+}
+
+.citizen-form {
+  max-width: 700px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.save-btn {
+  background: #111627;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.save-btn:hover {
+  background: #6d90ef;
+}
+
+<div class="form-section">
+    <h2>Personal Information</h2>
+
+    <!-- Person ID -->
+    <!-- Full Name -->
+    <!-- DOB -->
+    <!-- Gender -->
+    <!-- Age -->
+</div>
+
+<div class="form-section">
+    <h2>Identity Details</h2>
+
+    <!-- Aadhaar -->
+    <!-- Religion -->
+    <!-- Caste -->
+</div>
+
+<div class="form-section">
+    <h2>Education & Employment</h2>
+
+    <!-- Education -->
+    <!-- Occupation -->
+    <!-- Annual Income -->
+</div>
+
+<div class="form-section">
+    <h2>Contact Information</h2>
+
+    <!-- Mobile -->
+    <!-- Email -->
+    <!-- District -->
+    <!-- State -->
+</div>
+
+<div class="form-section">
+    <h2>Other Details</h2>
+
+    <!-- Marital Status -->
+    <!-- Disability -->
+</div>
+
+<button class="save-btn">
+    Save Citizen
+</button>

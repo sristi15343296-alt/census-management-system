@@ -1,0 +1,37 @@
+{% extends "base.html" %} {% block title %} Dashboard {% endblock %} {% block
+css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/dashboard.css') }}"
+/>
+{% endblock %} {% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+
+<div class="cards">
+  <div class="card">
+    <i class="fa-solid fa-users"></i>
+    <h2>{{stats.persons}}</h2>
+    <p>Citizens</p>
+  </div>
+
+  <div class="card">
+    <i class="fa-solid fa-house-user"></i>
+    <h2>{{stats.households}}</h2>
+    <p>Households</p>
+  </div>
+
+  <div class="card">
+    <i class="fa-solid fa-baby"></i>
+    <h2>{{stats.births}}</h2>
+    <p>Births</p>
+  </div>
+
+  <div class="card">
+    <i class="fa-solid fa-cross"></i>
+    <h2>{{stats.deaths}}</h2>
+    <p>Deaths</p>
+  </div>
+</div>
+
+{% endblock %}

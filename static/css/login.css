@@ -1,52 +1,34 @@
-/* =========================
-   RESET
-========================= */
-
+/* RESET */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* =========================
-   BODY
-========================= */
+/* BODY */
 
 body {
   font-family: "Poppins", sans-serif;
-
   background: #eef3fb;
-
   height: 100vh;
 }
 
-/* =========================
-   MAIN CONTAINER
-========================= */
+/*MAIN CONTAINER */
 
 .container {
   display: flex;
-
   height: 100vh;
 }
 
-/* =========================
-   LEFT PANEL
-========================= */
+/* LEFT PANEL */
 
 .left-panel {
   flex: 1;
-
   background: linear-gradient(135deg, #005bea, #00c6fb);
-
   color: white;
-
   display: flex;
-
   flex-direction: column;
-
   justify-content: center;
-
   padding: 70px;
 }
 
@@ -54,23 +36,14 @@ body {
 
 .logo {
   width: 90px;
-
   height: 90px;
-
   border-radius: 50%;
-
   background: white;
-
   color: #005bea;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   font-size: 38px;
-
   margin-bottom: 35px;
 }
 
@@ -78,11 +51,8 @@ body {
 
 .left-panel h1 {
   font-size: 48px;
-
   font-weight: 700;
-
   line-height: 1.2;
-
   margin-bottom: 20px;
 }
 
@@ -90,11 +60,8 @@ body {
 
 .left-panel p {
   font-size: 18px;
-
   line-height: 1.8;
-
   margin-bottom: 40px;
-
   opacity: 0.95;
 }
 
@@ -102,19 +69,14 @@ body {
 
 .features {
   display: flex;
-
   flex-direction: column;
-
   gap: 18px;
 }
 
 .feature {
   display: flex;
-
   align-items: center;
-
   gap: 15px;
-
   font-size: 18px;
 }
 
@@ -122,55 +84,38 @@ body {
   font-size: 22px;
 }
 
-/* =========================
-   RIGHT PANEL
-========================= */
+/* RIGHT PANEL */
 
 .right-panel {
   flex: 1;
-
   display: flex;
-
   justify-content: center;
-
   align-items: center;
-
   background: #f8fbff;
 }
 
-/* =========================
-   LOGIN CARD
-========================= */
+/* LOGIN CARD*/
 
 .login-box {
   width: 420px;
-
   background: white;
-
   padding: 45px;
-
   border-radius: 20px;
-
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
 }
 
 .login-box h2 {
   font-size: 34px;
-
   color: #1f2937;
-
   margin-bottom: 10px;
 }
 
 .subtitle {
   color: #6b7280;
-
   margin-bottom: 35px;
 }
 
-/* =========================
-   INPUTS
-========================= */
+/* INPUTS */
 
 .input-group {
   margin-bottom: 22px;
@@ -178,23 +123,16 @@ body {
 
 .input-group label {
   display: block;
-
   margin-bottom: 8px;
-
   font-weight: 500;
 }
 
 .input-box {
   display: flex;
-
   align-items: center;
-
   border: 1px solid #d1d5db;
-
   border-radius: 10px;
-
   padding: 14px;
-
   transition: 0.3s;
 }
 
@@ -204,81 +142,55 @@ body {
 
 .input-box:focus-within {
   border-color: #005bea;
-
   box-shadow: 0 0 0 3px rgba(0, 91, 234, 0.15);
 }
 
 .input-box i {
   color: #6b7280;
-
   margin-right: 12px;
 }
 
 .input-box input {
   border: none;
-
   outline: none;
-
   width: 100%;
-
   font-size: 16px;
-
   font-family: "Poppins", sans-serif;
 }
 
-/* =========================
-   OPTIONS
-========================= */
+/* OPTIONS */
 
 .options {
   display: flex;
-
   justify-content: space-between;
-
   align-items: center;
-
   margin-bottom: 30px;
-
   font-size: 14px;
 }
 
 .options a {
   text-decoration: none;
-
   color: #005bea;
-
   font-weight: 500;
 }
 
-/* =========================
-   BUTTON
-========================= */
+/* BUTTON */
 
 button {
   width: 100%;
-
   padding: 15px;
-
   border: none;
-
   border-radius: 10px;
-
   background: #005bea;
-
   color: white;
-
   font-size: 17px;
-
   font-weight: 600;
-
   cursor: pointer;
-
   transition: 0.3s;
 }
 
 button:hover {
   background: #0047c2;
-
   transform: translateY(-2px);
 }
 
@@ -286,9 +198,7 @@ button i {
   margin-right: 8px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* RESPONSIVE*/
 
 @media (max-width: 900px) {
   .container {
@@ -297,9 +207,7 @@ button i {
 
   .left-panel {
     text-align: center;
-
     align-items: center;
-
     padding: 50px;
   }
 

@@ -1,0 +1,78 @@
+.page-title {
+  margin-bottom: 30px;
+}
+
+.table-container {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+
+.citizen-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.citizen-table th {
+  background: #111827;
+  color: white;
+  padding: 16px;
+  text-align: left;
+}
+
+.citizen-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.citizen-table tr:hover {
+  background: #f8fafc;
+}
+
+.edit-btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #7fa3f1;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+
+.delete-btn {
+  background: #f75252;
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.add-btn {
+  background: rgb(27, 44, 50);
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.add-btn:hover {
+  background: #587ee9;
+}
+
+.add-btn i {
+  margin-right: 4 px;
+  margin-bottom: 2px;
+}

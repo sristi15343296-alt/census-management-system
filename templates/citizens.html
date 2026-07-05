@@ -1,0 +1,59 @@
+{% extends "base.html" %} {% block title %}Citizens{% endblock %} {% block css
+%}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/citizens.css') }}"
+/>
+{% endblock %} {% block content %}
+
+<h1 class="page-title">Citizen Management</h1>
+
+<div class="top-bar">
+  <a href="/citizens/add" class="add-btn"
+    ><i class="fa-solid fa-plus"></i>Add Citizen</a
+  >
+</div>
+<div class="table-container">
+  <table class="citizen-table">
+    <thead>
+      <tr>
+        <th>Person ID</th>
+        <th>Name</th>
+        <th>Date of Birth</th>
+        <th>Gender</th>
+        <th>Age</th>
+        <th>Aadhaar</th>
+        <th>Mobile</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      {% for person in persons %}
+
+      <tr>
+        <td>{{ person.person_id }}</td>
+        <td>{{ person.full_name }}</td>
+        <td>{{person.dob}}</td>
+        <td>{{ person.gender }}</td>
+        <td>{{ person.age }}</td>
+        <td>{{ person.aadhaar}}</td>
+        <td>{{ person.mobile }}</td>
+        <td>{{ person.email }}</td>
+
+        <td>
+          <a href="/citizens/edit/{{ person.person_id }}"
+            ><button class="edit-btn">Edit</button></a
+          >
+
+          <button class="delete-btn">Delete</button>
+        </td>
+      </tr>
+
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}
