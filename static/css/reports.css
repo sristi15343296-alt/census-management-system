@@ -1,0 +1,134 @@
+
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header p {
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+
+
+
+.reports-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+
+
+
+.report-menu {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.report-menu h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+
+.report-menu a {
+    display: inline-block;
+    padding: 10px 16px;
+    margin: 5px;
+    border-radius: 8px;
+    text-decoration: none;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-weight: 500;
+    transition: 0.2s;
+}
+
+
+.report-menu a:hover {
+    background: #2563eb;
+    color: white;
+}
+
+
+.report-menu a[href*="type={{ report_type }}"] {
+    background: #2563eb;
+    color: white;
+}
+
+
+
+
+.report-content {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+
+.report-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+
+
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+
+thead {
+    background: #1e293b;
+    color: white;
+}
+
+
+th,
+td {
+    padding: 13px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+
+th {
+    font-size: 14px;
+}
+
+
+td {
+    font-size: 14px;
+}
+
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+
+tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+
+.no-data {
+    padding: 30px;
+    text-align: center;
+    color: #6b7280;
+    background: #f8fafc;
+    border-radius: 10px;
+}

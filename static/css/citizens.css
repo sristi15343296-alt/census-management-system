@@ -34,6 +34,7 @@
 .edit-btn {
   display: inline-block;
   text-decoration: none;
+  text-align: center;
   background: #7fa3f1;
   color: white;
   border: none;
@@ -44,6 +45,9 @@
 }
 
 .delete-btn {
+  display: inline-block;
+  text-decoration: none;
+  text-align: center;
   background: #f75252;
   color: white;
   border: none;
@@ -69,10 +73,10 @@
 }
 
 .add-btn:hover {
-  background: #587ee9;
+  background: #777b84;
 }
 
 .add-btn i {
-  margin-right: 4 px;
+  margin-right: 4px;
   margin-bottom: 2px;
 }

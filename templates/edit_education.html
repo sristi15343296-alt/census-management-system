@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Education Record{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Edit Education Record</h1>
+
+<form class="citizen-form" method="POST">
+
+    <div class="form-section">
+
+        <h2>Education Information</h2>
+
+        <div class="form-grid">
+
+            <div>
+
+                <label>Person</label>
+
+                <select name="person_id" required>
+
+                    {% for person in persons %}
+
+                    <option value="{{ person.id }}"
+                        {% if person.id == education.person_id %}selected{% endif %}>
+
+                        {{ person.full_name }} ({{ person.person_id }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Degree</label>
+
+                <select name="degree" required>
+
+                    <option value="Primary"
+                        {% if education.degree=="Primary" %}selected{% endif %}>
+                        Primary
+                    </option>
+
+                    <option value="Secondary"
+                        {% if education.degree=="Secondary" %}selected{% endif %}>
+                        Secondary
+                    </option>
+
+                    <option value="Higher Secondary"
+                        {% if education.degree=="Higher Secondary" %}selected{% endif %}>
+                        Higher Secondary
+                    </option>
+
+                    <option value="Graduate"
+                        {% if education.degree=="Graduate" %}selected{% endif %}>
+                        Graduate
+                    </option>
+
+                    <option value="Postgraduate"
+                        {% if education.degree=="Postgraduate" %}selected{% endif %}>
+                        Postgraduate
+                    </option>
+
+                    <option value="Doctorate"
+                        {% if education.degree=="Doctorate" %}selected{% endif %}>
+                        Doctorate
+                    </option>
+
+                    <option value="None"
+                        {% if education.degree=="None" %}selected{% endif %}>
+                        None
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div>
+
+                <label>Institution</label>
+
+                <input
+                    type="text"
+                    name="institution"
+                    value="{{ education.institution }}"
+                    required>
+
+            </div>
+
+            <div>
+
+                <label>Subject</label>
+
+                <input
+                    type="text"
+                    name="subject"
+                    value="{{ education.subject }}"
+                    required>
+
+            </div>
+
+            <div>
+
+                <label>Completion Date</label>
+
+                <input
+                    type="text"
+                    name="completion_date"
+                    value="{{ education.completion_date }}"
+                    required>
+
+            </div>
+
+            <div>
+
+                <label>Languages Acquired</label>
+
+                <input
+                    type="text"
+                    name="languages_accquired"
+                    value="{{ education.languages_accquired }}"
+                    required>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="save-btn">
+        Update Education Record
+    </button>
+
+</form>
+
+{% endblock %}
+
+{% block css %}
+
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/add_citizen.css') }}">
+
+{% endblock %}

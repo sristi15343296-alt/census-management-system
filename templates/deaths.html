@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Deaths{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Death Records</h1>
+
+    <a href="{{ url_for('add_death_page') }}" class="add-btn">
+        + Add Death Record
+    </a>
+</div>
+
+<div class="table-container">
+    <table class="citizen-table">
+    <thead>
+        <tr>
+        <th>ID</th>
+        <th>Person</th>
+        <th>Date of Death</th>
+        <th>Cause</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Actions</th>
+        </tr>
+        </thead>
+
+    <tbody>
+    {% for death in deaths %}
+    <tr>
+        <td>{{ death.id }}</td>
+        <td>{{ death.full_name }}</td>
+        <td>{{ death.date_of_death }}</td>
+        <td>{{ death.cause_of_death }}</td>
+        <td>{{ death.age_of_death }}</td>
+        <td>{{ death.gender }}</td>
+
+        <td><a href="/deaths/edit/{{ death.id }}" class="edit-btn">Edit</a>
+            <a href="/deaths/delete/{{ death.id }}" class="delete-btn">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}">
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}">
+
+{% endblock %}

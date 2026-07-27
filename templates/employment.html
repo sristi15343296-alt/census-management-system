@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Employment Records{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Employment Records</h1>
+
+    <a href="{{ url_for('add_employment_page') }}" class="add-btn">
+        + Add Employment Record
+    </a>
+</div>
+
+<div class="table-container">
+
+    <table class="citizen-table">
+
+        <thead>
+            <tr>
+                <th>Person ID</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Occupation</th>
+                <th>Industry</th>
+                <th>Annual Income</th>
+                <th>Employment Type</th>
+                <th>Work Location</th>
+                <th>Work Hours</th>
+                <th>Sector</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for emp in employment %}
+
+        <tr>
+
+            <td>{{ emp.person_id }}</td>
+            <td>{{ emp.full_name }}</td>
+            <td>{{ emp.employment_status }}</td>
+            <td>{{ emp.occupation }}</td>
+            <td>{{ emp.industry }}</td>
+            <td>{{ emp.annual_income }}</td>
+            <td>{{ emp.employment_type }}</td>
+            <td>{{ emp.work_location }}</td>
+            <td>{{ emp.work_hours }}</td>
+            <td>{{ emp.sector }}</td>
+
+            <td>
+
+                <a href="/employment/edit/{{ emp.id }}" class="edit-btn">
+                    Edit
+                </a>
+
+                <a href="/employment/delete/{{ emp.id }}"
+                class="delete-btn"
+                onclick="return confirm('Are you sure?')">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+{% block css %}
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}">
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}">
+
+{% endblock %}

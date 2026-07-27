@@ -24,7 +24,7 @@ body {
 
 .left-panel {
   flex: 1;
-  background: linear-gradient(135deg, #005bea, #00c6fb);
+  background: linear-gradient(135deg, #111227, #144857);
   color: white;
   display: flex;
   flex-direction: column;
@@ -170,7 +170,7 @@ body {
 
 .options a {
   text-decoration: none;
-  color: #005bea;
+  color: #111827;
   font-weight: 500;
 }
 
@@ -181,7 +181,7 @@ button {
   padding: 15px;
   border: none;
   border-radius: 10px;
-  background: #005bea;
+  background: #111827;
   color: white;
   font-size: 17px;
   font-weight: 600;

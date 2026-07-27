@@ -8,6 +8,7 @@ def get_connection():
 
 
 def createdatabase():
+    
     conn = get_connection()
     cursor = conn.cursor()
     cursor.execute("CREATE DATABASE IF NOT EXISTS census")
@@ -27,8 +28,8 @@ def create_table():
             dob VARCHAR(20),
             age INT(10),
             gender enum('Male', 'Female', 'Other'),
-            aadhaar VARCHAR(15) UNIQUE NOT NULL,
-            mobile VARCHAR(15) NOT NULL,
+            aadhaar VARCHAR(12) UNIQUE NOT NULL,
+            mobile VARCHAR(10) NOT NULL,
             email VARCHAR(255),
             religion enum('Hindu', 'Muslim', 'Christian', 'Sikh', 'Buddhist', 'Jain', 'Other'),
             caste enum('General', 'OBC', 'SC', 'ST', 'Other'),
@@ -280,3 +281,1395 @@ def update_person(
     conn.commit()
     cursor.close()
     conn.close()
+
+
+def delete_person(person_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("SELECT id FROM persons WHERE person_id = %s", (person_id,))
+    row = cursor.fetchone()
+
+    if not row:
+        print("Person not found")
+        return
+    person_db_id = row[0]
+
+    print("Deleting education")
+    cursor.execute("DELETE FROM education WHERE person_id = %s", (person_db_id,))
+
+    print("Deleting employment")
+    cursor.execute("DELETE FROM employment WHERE person_id = %s", (person_db_id,))
+
+    print("Deleting health")
+    cursor.execute("DELETE FROM health WHERE person_id = %s", (person_db_id,))
+
+    print
+    cursor.execute("DELETE FROM deaths WHERE person_id = %s", (person_db_id,))
+
+    print("Deleting migrations")
+    cursor.execute("DELETE FROM migrations WHERE person_id = %s", (person_db_id,))
+
+    print("Deleting land")
+    cursor.execute("DELETE FROM land WHERE person_id = %s", (person_db_id,))
+
+    print("Deleting vehicles")
+    cursor.execute("DELETE FROM vehicles WHERE person_id = %s", (person_db_id,))
+
+    print("Deleting births")
+    cursor.execute("DELETE FROM births WHERE father_id = %s", (person_db_id,))
+    cursor.execute("DELETE FROM births WHERE mother_id = %s", (person_db_id,))
+    cursor.execute("DELETE FROM births WHERE child_id = %s", (person_db_id,))
+
+    print("Deleting households")
+    cursor.execute(
+        "DELETE FROM households WHERE head_of_household_id = %s", (person_db_id,)
+    )
+
+    print("Deleting person")
+    cursor.execute("DELETE FROM persons WHERE person_id = %s", (person_id,))
+    conn.commit()
+
+    print("Rows deleted:", cursor.rowcount)
+    cursor.close()
+    conn.close()
+
+
+def get_all_households():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        h.household_id,
+        p.person_id,
+        p.full_name,
+        h.num_members,
+        h.address,
+        h.district,
+        h.state
+    FROM households h
+    JOIN persons p
+        ON h.head_of_household_id = p.id
+    """
+
+    cursor.execute(query)
+    households = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return households
+
+
+def get_all_persons_for_dropdown():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT id, person_id, full_name
+    FROM persons
+    ORDER BY full_name
+    """
+
+    cursor.execute(query)
+    persons = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return persons
+
+
+def insert_household(
+    household_id,
+    head_of_household_id,
+    num_members,
+    address,
+    district,
+    state,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO households
+    (
+        household_id,
+        head_of_household_id,
+        num_members,
+        address,
+        district,
+        state
+    )
+    VALUES (%s, %s, %s, %s, %s, %s)
+    """
+
+    values = (
+        household_id,
+        head_of_household_id,
+        num_members,
+        address,
+        district,
+        state,
+    )
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+
+def get_all_births():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        b.id,
+        father.full_name AS father_name,
+        mother.full_name AS mother_name,
+        child.full_name AS child_name,
+        b.date_of_birth,
+        b.place_of_birth
+    FROM births b
+
+    JOIN persons father
+        ON b.father_id = father.id
+
+    JOIN persons mother
+        ON b.mother_id = mother.id
+
+    JOIN persons child
+        ON b.child_id = child.id
+    """
+
+    cursor.execute(query)
+
+    births = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return births
+
+
+def get_person_name(person_id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("SELECT full_name FROM persons WHERE id = %s", (person_id,))
+
+    person = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return person["full_name"]
+
+
+def add_birth(
+    father_id,
+    mother_id,
+    child_id,
+    child_name,
+    date_of_birth,
+    gender,
+    place_of_birth,
+    disability,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO births
+    (
+        father_id,
+        mother_id,
+        child_id,
+        child_name,
+        date_of_birth,
+        gender,
+        place_of_birth,
+        disability
+    )
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+    """
+
+    values = (
+        father_id,
+        mother_id,
+        child_id,
+        child_name,
+        date_of_birth,
+        gender,
+        place_of_birth,
+        disability,
+    )
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+
+def get_birth_by_id(id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT *
+    FROM births
+    WHERE id = %s
+    """
+
+    cursor.execute(query, (id,))
+    birth = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return birth
+
+
+def update_birth(
+    id,
+    father_id,
+    mother_id,
+    child_id,
+    child_name,
+    date_of_birth,
+    gender,
+    place_of_birth,
+    disability,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    UPDATE births
+    SET
+        father_id=%s,
+        mother_id=%s,
+        child_id=%s,
+        child_name=%s,
+        date_of_birth=%s,
+        gender=%s,
+        place_of_birth=%s,
+        disability=%s
+    WHERE id=%s
+    """
+
+    values = (
+        father_id,
+        mother_id,
+        child_id,
+        child_name,
+        date_of_birth,
+        gender,
+        place_of_birth,
+        disability,
+        id,
+    )
+
+
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_birth(birth_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = "DELETE FROM births WHERE id = %s"
+
+    cursor.execute(query, (birth_id,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_deaths():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        d.id,
+        p.full_name,
+        d.date_of_death,
+        d.cause_of_death,
+        d.age_of_death,
+        d.gender
+    FROM deaths d
+    JOIN persons p
+        ON d.person_id = p.id
+    """
+
+    cursor.execute(query)
+    deaths = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return deaths
+
+def get_death_by_id(death_id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT *
+    FROM deaths
+    WHERE id = %s
+    """
+
+    cursor.execute(query, (death_id,))
+    death = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return death
+
+def add_death(person_id, date_of_death, cause_of_death, age_of_death, gender):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO deaths
+    (person_id, date_of_death, cause_of_death, age_of_death, gender)
+    VALUES (%s, %s, %s, %s, %s)
+    """
+
+    values = (
+        person_id,
+        date_of_death,
+        cause_of_death,
+        age_of_death,
+        gender,
+    )
+
+    cursor.execute(query, values)
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def update_death(
+    death_id,
+    person_id,
+    date_of_death,
+    cause_of_death,
+    age_of_death,
+    gender,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+        
+    query = """
+    UPDATE deaths
+    SET
+        person_id=%s,
+        date_of_death=%s,
+        cause_of_death=%s,
+        age_of_death=%s,
+        gender=%s
+    WHERE id=%s
+    """
+        
+    cursor.execute(
+        query,
+        (person_id,
+        date_of_death,
+        cause_of_death,
+        age_of_death,
+        gender,
+        death_id,),
+    )
+        
+    conn.commit()
+        
+    cursor.close()
+    conn.close()
+
+def delete_death(death_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = "DELETE FROM deaths WHERE id = %s"
+
+    cursor.execute(query, (death_id,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_migrations():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        m.id,
+        p.full_name,
+        p.person_id,
+        m.previous_location,
+        m.new_location,
+        m.status,
+        m.from_state,
+        m.to_state,
+        m.reason_for_migration
+    FROM migrations m
+    JOIN persons p
+        ON m.person_id = p.id
+    """
+
+    cursor.execute(query)
+    migrations = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return migrations
+
+def add_migration(
+    person_id,
+    previous_location,
+    new_location,
+    status,
+    from_state,
+    to_state,
+    reason_for_migration,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO migrations
+    (
+        person_id,
+        previous_location,
+        new_location,
+        status,
+        from_state,
+        to_state,
+        reason_for_migration
+    )
+    VALUES (%s, %s, %s, %s, %s, %s, %s)
+    """
+
+    cursor.execute(
+        query,
+        (
+            person_id,
+            previous_location,
+            new_location,
+            status,
+            from_state,
+            to_state,
+            reason_for_migration,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_migration_by_id(migration_id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT *
+    FROM migrations
+    WHERE id = %s
+    """
+
+    cursor.execute(query, (migration_id,))
+    migration = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return migration
+
+def update_migration(
+    migration_id,
+    person_id,
+    previous_location,
+    new_location,
+    status,
+    from_state,
+    to_state,
+    reason_for_migration,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    UPDATE migrations
+    SET
+        person_id=%s,
+        previous_location=%s,
+        new_location=%s,
+        status=%s,
+        from_state=%s,
+        to_state=%s,
+        reason_for_migration=%s
+    WHERE id=%s
+    """
+
+    cursor.execute(
+        query,
+        (
+            person_id,
+            previous_location,
+            new_location,
+            status,
+            from_state,
+            to_state,
+            reason_for_migration,
+            migration_id,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_migration(migration_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = "DELETE FROM migrations WHERE id = %s"
+
+    cursor.execute(query, (migration_id,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_education():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        e.id,
+        p.full_name,
+        p.person_id,
+        e.degree,
+        e.institution,
+        e.subject,
+        e.completion_date,
+        e.languages_accquired
+    FROM education e
+    JOIN persons p
+        ON e.person_id = p.id
+    """
+
+    cursor.execute(query)
+    education = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return education
+
+def add_education(
+    person_id,
+    degree,
+    institution,
+    subject,
+    completion_date,
+    languages_accquired,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO education
+    (
+        person_id,
+        degree,
+        institution,
+        subject,
+        completion_date,
+        languages_accquired
+    )
+    VALUES (%s, %s, %s, %s, %s, %s)
+    """
+
+    cursor.execute(
+        query,
+        (
+            person_id,
+            degree,
+            institution,
+            subject,
+            completion_date,
+            languages_accquired,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_education_by_id(education_id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT *
+    FROM education
+    WHERE id = %s
+    """
+
+    cursor.execute(query, (education_id,))
+    education = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return education
+
+def update_education(
+    education_id,
+    person_id,
+    degree,
+    institution,
+    subject,
+    completion_date,
+    languages_accquired,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    UPDATE education
+    SET
+        person_id=%s,
+        degree=%s,
+        institution=%s,
+        subject=%s,
+        completion_date=%s,
+        languages_accquired=%s
+    WHERE id=%s
+    """
+
+    cursor.execute(
+        query,
+        (
+            person_id,
+            degree,
+            institution,
+            subject,
+            completion_date,
+            languages_accquired,
+            education_id,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_education(education_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    DELETE FROM education
+    WHERE id=%s
+    """
+
+    cursor.execute(query, (education_id,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_employment():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        e.id,
+        p.full_name,
+        p.person_id,
+        e.employment_status,
+        e.occupation,
+        e.industry,
+        e.annual_income,
+        e.employment_type,
+        e.work_location,
+        e.work_hours,
+        e.sector
+    FROM employment e
+    JOIN persons p
+        ON e.person_id = p.id
+    """
+
+    cursor.execute(query)
+    employment = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return employment
+
+def add_employment(
+    person_id,
+    employment_status,
+    occupation,
+    industry,
+    annual_income,
+    employment_type,
+    work_location,
+    work_hours,
+    sector,
+):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO employment
+    (
+        person_id,
+        employment_status,
+        occupation,
+        industry,
+        annual_income,
+        employment_type,
+        work_location,
+        work_hours,
+        sector
+    )
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s)
+    """
+
+    cursor.execute(
+        query,
+        (
+            person_id,
+            employment_status,
+            occupation,
+            industry,
+            annual_income,
+            employment_type,
+            work_location,
+            work_hours,
+            sector,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_employment_by_id(employment_id):
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT *
+    FROM employment
+    WHERE id=%s
+    """
+
+    cursor.execute(query, (employment_id,))
+    employment = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return employment
+
+def update_employment(
+    employment_id,
+    person_id,
+    employment_status,
+    occupation,
+    industry,
+    annual_income,
+    employment_type,
+    work_location,
+    work_hours,
+    sector,
+):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    UPDATE employment
+    SET
+        person_id=%s,
+        employment_status=%s,
+        occupation=%s,
+        industry=%s,
+        annual_income=%s,
+        employment_type=%s,
+        work_location=%s,
+        work_hours=%s,
+        sector=%s
+    WHERE id=%s
+    """
+
+    cursor.execute(
+        query,
+        (
+            person_id,
+            employment_status,
+            occupation,
+            industry,
+            annual_income,
+            employment_type,
+            work_location,
+            work_hours,
+            sector,
+            employment_id,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_employment(employment_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    DELETE FROM employment
+    WHERE id=%s
+    """
+
+    cursor.execute(query, (employment_id,))
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_health():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        h.id,
+        h.health_id,
+        p.person_id,
+        p.full_name,
+        h.blood_group,
+        h.chronic_diseases,
+        h.disabilities,
+        h.vaccination_status,
+        h.hospital,
+        h.insurance_type
+    FROM health h
+    JOIN persons p
+        ON h.person_id = p.id
+    """
+
+    cursor.execute(query)
+    health = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return health
+
+def add_health(
+    health_id,
+    person_id,
+    blood_group,
+    chronic_diseases,
+    disabilities,
+    vaccination_status,
+    hospital,
+    insurance_type,
+):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    INSERT INTO health
+    (
+        health_id,
+        person_id,
+        blood_group,
+        chronic_diseases,
+        disabilities,
+        vaccination_status,
+        hospital,
+        insurance_type
+    )
+    VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
+    """
+
+    cursor.execute(
+        query,
+        (
+            health_id,
+            person_id,
+            blood_group,
+            chronic_diseases,
+            disabilities,
+            vaccination_status,
+            hospital,
+            insurance_type,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_health_by_id(health_id):
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT *
+    FROM health
+    WHERE id=%s
+    """
+
+    cursor.execute(query, (health_id,))
+    health = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return health
+
+def update_health(
+    id,
+    health_id,
+    person_id,
+    blood_group,
+    chronic_diseases,
+    disabilities,
+    vaccination_status,
+    hospital,
+    insurance_type,
+):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+    UPDATE health
+    SET
+        health_id=%s,
+        person_id=%s,
+        blood_group=%s,
+        chronic_diseases=%s,
+        disabilities=%s,
+        vaccination_status=%s,
+        hospital=%s,
+        insurance_type=%s
+    WHERE id=%s
+    """
+
+    cursor.execute(
+        query,
+        (
+            health_id,
+            person_id,
+            blood_group,
+            chronic_diseases,
+            disabilities,
+            vaccination_status,
+            hospital,
+            insurance_type,
+            id,
+        ),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_health(health_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM health WHERE id=%s",
+        (health_id,),
+    )
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_land():
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+    SELECT
+        l.id,
+        p.full_name,
+        p.person_id,
+        l.area_type,
+        l.land_size,
+        l.land_ownership,
+        l.land_use
+    FROM land l
+    JOIN persons p
+        ON l.person_id = p.id
+    """
+
+    cursor.execute(query)
+
+    land = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return land
+
+def add_land(person_id, area_type, land_size, land_ownership, land_use):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        INSERT INTO land
+        (person_id, area_type, land_size, land_ownership, land_use)
+        VALUES (%s, %s, %s, %s, %s)
+    """
+
+    values = (person_id, area_type, land_size, land_ownership, land_use)
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_land_by_id(land_id):
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = "SELECT * FROM land WHERE id = %s"
+
+    cursor.execute(query, (land_id,))
+
+    land = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return land
+
+def update_land(land_id, person_id, area_type, land_size, land_ownership, land_use):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        UPDATE land
+        SET
+            person_id = %s,
+            area_type = %s,
+            land_size = %s,
+            land_ownership = %s,
+            land_use = %s
+        WHERE id = %s
+    """
+
+    values = (person_id, area_type, land_size, land_ownership, land_use, land_id)
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_land(land_id):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = "DELETE FROM land WHERE id = %s"
+
+    cursor.execute(query, (land_id,))
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_all_vehicles():
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    cursor.execute("""
+        SELECT
+            vehicles.*,
+            persons.person_id AS citizen_id,
+            persons.full_name
+        FROM vehicles
+        JOIN persons
+        ON vehicles.person_id = persons.id
+    """)
+
+    vehicles = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return vehicles
+
+def add_vehicle(
+    person_id,
+    vehicle_type,
+    age_of_vehicle,
+    vehicle_make,
+    vehicle_year,
+    insurance_status,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        INSERT INTO vehicles
+        (
+            person_id,
+            vehicle_type,
+            age_of_vehicle,
+            vehicle_make,
+            vehicle_year,
+            insurance_status
+        )
+        VALUES (%s, %s, %s, %s, %s, %s)
+    """
+
+    values = (
+        person_id,
+        vehicle_type,
+        age_of_vehicle,
+        vehicle_make,
+        vehicle_year,
+        insurance_status,
+    )
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_vehicle_by_id(vehicle_id):
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+        SELECT *
+        FROM vehicles
+        WHERE id = %s
+    """
+
+    cursor.execute(query, (vehicle_id,))
+
+    vehicle = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return vehicle
+
+def update_vehicle(
+    vehicle_id,
+    person_id,
+    vehicle_type,
+    age_of_vehicle,
+    vehicle_make,
+    vehicle_year,
+    insurance_status,
+):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        UPDATE vehicles
+        SET
+            person_id = %s,
+            vehicle_type = %s,
+            age_of_vehicle = %s,
+            vehicle_make = %s,
+            vehicle_year = %s,
+            insurance_status = %s
+        WHERE id = %s
+    """
+
+    values = (
+        person_id,
+        vehicle_type,
+        age_of_vehicle,
+        vehicle_make,
+        vehicle_year,
+        insurance_status,
+        vehicle_id,
+    )
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def delete_vehicle(vehicle_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        DELETE FROM vehicles
+        WHERE id = %s
+    """
+
+    cursor.execute(query, (vehicle_id,))
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_vehicle_by_id(vehicle_id):
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+        SELECT *
+        FROM vehicles
+        WHERE id = %s
+    """
+
+    cursor.execute(query, (vehicle_id,))
+
+    vehicle = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return vehicle
+
+def update_vehicle(
+    vehicle_id,
+    person_id,
+    vehicle_type,
+    age_of_vehicle,
+    vehicle_make,
+    vehicle_year,
+    insurance_status,
+):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        UPDATE vehicles
+        SET
+            person_id = %s,
+            vehicle_type = %s,
+            age_of_vehicle = %s,
+            vehicle_make = %s,
+            vehicle_year = %s,
+            insurance_status = %s
+        WHERE id = %s
+    """
+
+    values = (
+        person_id,
+        vehicle_type,
+        age_of_vehicle,
+        vehicle_make,
+        vehicle_year,
+        insurance_status,
+        vehicle_id,
+    )
+
+    cursor.execute(query, values)
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def create_user(username, email, password_hash):
+
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        INSERT INTO users
+        (username, email, password_hash)
+        VALUES (%s, %s, %s)
+    """
+
+    cursor.execute(query, (username, email, password_hash))
+
+    conn.commit()
+
+    cursor.close()
+    conn.close()
+
+def get_user_by_username(username):
+
+    conn = get_connection()
+    cursor = conn.cursor(dictionary=True)
+
+    query = """
+        SELECT *
+        FROM users
+        WHERE username = %s
+    """
+
+    cursor.execute(query, (username,))
+
+    user = cursor.fetchone()
+
+    cursor.close()
+    conn.close()
+
+    return user
+
+

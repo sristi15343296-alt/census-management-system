@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Add Migration Record{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Add Migration Record</h1>
+
+<form class="citizen-form" method="POST">
+
+    <div class="form-section">
+        <h2>Migration Information</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Person</label>
+
+                <select name="person_id" required>
+                    {% for person in persons %}
+                    <option value="{{ person.id }}">
+                        {{ person.full_name }} ({{ person.person_id }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Previous Location</label>
+                <input type="text" name="previous_location" required>
+            </div>
+
+            <div>
+                <label>New Location</label>
+                <input type="text" name="new_location" required>
+            </div>
+
+            <div>
+                <label>Status</label>
+
+                <select name="status" required>
+                    <option value="In-migration">In-migration</option>
+                    <option value="Out-migration">Out-migration</option>
+                </select>
+            </div>
+
+            <div>
+                <label>From State</label>
+                <input type="text" name="from_state" required>
+            </div>
+
+            <div>
+                <label>To State</label>
+                <input type="text" name="to_state" required>
+            </div>
+
+            <div>
+                <label>Reason</label>
+
+                <select name="reason_for_migration" required>
+                    <option value="Employment">Employment</option>
+                    <option value="Education">Education</option>
+                    <option value="Marriage">Marriage</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <button class="save-btn">
+        Save Migration Record
+    </button>
+</form>
+
+{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/add_citizen.css') }}">
+
+{% endblock %}

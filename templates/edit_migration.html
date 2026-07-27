@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Migration Record{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Edit Migration Record</h1>
+<form class="citizen-form" method="POST">
+
+    <div class="form-section">
+        <h2>Migration Information</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Person</label>
+
+                <select name="person_id" required>
+                    {% for person in persons %}
+                    <option value="{{ person.id }}"
+                        {% if person.id == migration.person_id %}selected{% endif %}>
+                        {{ person.full_name }} ({{ person.person_id }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Previous Location</label>
+                <input
+                    type="text"
+                    name="previous_location"
+                    value="{{ migration.previous_location }}"
+                    required>
+            </div>
+
+            <div>
+                <label>New Location</label>
+                <input
+                    type="text"
+                    name="new_location"
+                    value="{{ migration.new_location }}"
+                    required>
+            </div>
+
+            <div>
+                <label>Status</label>
+
+                <select name="status" required>
+                    <option value="In-migration"
+                        {% if migration.status == "In-migration" %}selected{% endif %}>
+                        In-migration
+                    </option>
+
+                    <option value="Out-migration"
+                        {% if migration.status == "Out-migration" %}selected{% endif %}>
+                        Out-migration
+                    </option>
+                </select>
+            </div>
+
+            <div>
+                <label>From State</label>
+                <input
+                    type="text"
+                    name="from_state"
+                    value="{{ migration.from_state }}"
+                    required>
+            </div>
+
+            <div>
+                <label>To State</label>
+                <input
+                    type="text"
+                    name="to_state"
+                    value="{{ migration.to_state }}"
+                    required>
+            </div>
+
+            <div>
+                <label>Reason</label>
+
+                <select name="reason_for_migration" required>
+
+                    <option value="Employment"
+                        {% if migration.reason_for_migration == "Employment" %}selected{% endif %}>
+                        Employment
+                    </option>
+
+                    <option value="Education"
+                        {% if migration.reason_for_migration == "Education" %}selected{% endif %}>
+                        Education
+                    </option>
+
+                    <option value="Marriage"
+                        {% if migration.reason_for_migration == "Marriage" %}selected{% endif %}>
+                        Marriage
+                    </option>
+
+                    <option value="Other"
+                        {% if migration.reason_for_migration == "Other" %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <button type="submit" class="save-btn">
+        Update Migration Record
+    </button>
+
+</form>
+
+{% endblock %}
+
+{% block css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/add_citizen.css') }}">
+{% endblock %}

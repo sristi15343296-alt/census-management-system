@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}Migration Records{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Migration Records</h1>
+
+    <a href="{{ url_for('add_migration_page') }}" class="add-btn">
+        + Add Migration Record
+    </a>
+</div>
+
+<div class="table-container">
+
+    <table class="citizen-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Person</th>
+            <th>Person ID</th>
+            <th>Previous Location</th>
+            <th>New Location</th>
+            <th>Status</th>
+            <th>From State</th>
+            <th>To State</th>
+            <th>Reason</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for migration in migrations %}
+
+        <tr>
+
+        <td>{{ migration.id }}</td>
+        <td>{{ migration.full_name }}</td>
+        <td>{{ migration.person_id }}</td>
+        <td>{{ migration.previous_location }}</td>
+        <td>{{ migration.new_location }}</td>
+        <td>{{ migration.status }}</td>
+        <td>{{ migration.from_state }}</td>
+        <td>{{ migration.to_state }}</td>
+        <td>{{ migration.reason_for_migration }}</td>
+
+        <td>
+            <a href="/migration/edit/{{ migration.id }}"
+            class="edit-btn">
+            Edit
+            </a>
+                    
+            <a href="/migration/delete/{{ migration.id }}"
+            class="delete-btn">
+            Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}">
+
+<link rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}">
+
+{% endblock %}

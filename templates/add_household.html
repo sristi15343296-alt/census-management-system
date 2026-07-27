@@ -1,0 +1,54 @@
+{% extends "base.html" %} {% block title %}Add Household{% endblock %} {% block
+content %}
+
+<h1 class="page-title">Add Household</h1>
+
+<form class="citizen-form" method="POST" action="/households/add">
+  <div class="form-section">
+    <h2>Household Details</h2>
+
+    <div class="form-grid">
+      <div>
+        <label>Household ID</label>
+        <input type="text" name="household_id" required />
+      </div>
+
+      <div>
+        <label>Head of Household</label>
+        <select name="head_of_household_id" required>
+          {% for person in persons %}
+          <option value="{{ person.id }}">
+            {{ person.full_name }} ({{ person.person_id }})
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Number of Members</label>
+        <input type="number" name="num_members" required />
+      </div>
+
+      <div>
+        <label>Address</label>
+        <input type="text" name="address" required />
+      </div>
+
+      <div>
+        <label>District</label>
+        <input type="text" name="district" required />
+      </div>
+
+      <div>
+        <label>State</label>
+        <input type="text" name="state" required />
+      </div>
+    </div>
+  </div>
+  <button class="save-btn">Save Household</button>
+</form>
+{% endblock %} {% block css %}
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/add_citizen.css') }}"
+/>
+{% endblock %}

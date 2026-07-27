@@ -1,135 +1,34 @@
-from tabulate import tabulate
 from databases import get_connection
-def reports():
+
+
+def get_report_data(report_type):
+
     conn = get_connection()
-    while True:
-        print()
-        print("--" * 50)
-        print("REPORTS")
-        print("--" * 50)
-        print()
-        print("1. List of citizens")
-        print("2. Birth and death reports")
-        print("3. Migration report")
-        print("4. Employment report")
-        print("5. Education report")
-        print("6. Health report")
-        print("7. Land report")
-        print("8. Vehicle report")
-        print("9. Exit")
-        print()
-        choice = int(input("enter your choice: "))
-        if choice == 1:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from persons")
-            citizens = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("CITIZEN LIST")
-            print("--" * 50)
-            print()
-            print(tabulate(citizens, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 2:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from births")
-            births = cursor.fetchall()
-            cursor.execute("select * from deaths")
-            deaths = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("BIRTH AND DEATH REPORTS")
-            print("--" * 50)
-            print()
-            print(tabulate(births, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print()
-            print(tabulate(deaths, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 3:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from migrations")
-            migrations = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("MIGRATION REPORT")
-            print("--" * 50)
-            print()
-            print(tabulate(migrations, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 4:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from EMPLOYMENT")
-            employments = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("EMPLOYMENT REPORT")
-            print("--" * 50)
-            print()
-            print(tabulate(employments, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 5:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from education")
-            educations = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("EDUCATION REPORT")
-            print("--" * 50)
-            print()
-            print(tabulate(educations, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 6:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from HEALTH")
-            healths = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("HEALTH REPORT")
-            print("--" * 50)
-            print()
-            print(tabulate(healths, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 7:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from LAND")
-            lands = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("LAND REPORT")
-            print("--" * 50)
-            print()
-            print(tabulate(lands, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 8:
-            cursor = conn.cursor(dictionary=True)
-            cursor.execute("select * from vehicles")
-            vehicles = cursor.fetchall()
-            print()
-            print("--" * 50)
-            print("VEHICLE REPORT")
-            print("--" * 50)
-            print()
-            print(tabulate(vehicles, headers="keys", tablefmt="fancy_grid"))
-            print()
-            print("--" * 50)
-            print()
-        elif choice == 9:
-            conn.close()
-            break
-        else:
-            print("invalid choice")
+    cursor = conn.cursor(dictionary=True)
+
+    reports = {
+        "citizens": "SELECT * FROM persons",
+        "births": "SELECT * FROM births",
+        "deaths": "SELECT * FROM deaths",
+        "migrations": "SELECT * FROM migrations",
+        "employment": "SELECT * FROM employment",
+        "education": "SELECT * FROM education",
+        "health": "SELECT * FROM health",
+        "land": "SELECT * FROM land",
+        "vehicles": "SELECT * FROM vehicles",
+    }
+
+    if report_type not in reports:
+        cursor.close()
+        conn.close()
+
+        return []
+
+    cursor.execute(reports[report_type])
+
+    data = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return data

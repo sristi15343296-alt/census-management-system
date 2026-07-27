@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Land Record{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Edit Land Record</h1>
+</div>
+
+<div class="form-container">
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Person</label>
+
+            <select name="person_id" required>
+
+                {% for person in persons %}
+
+                <option
+                    value="{{ person.id }}"
+                    {% if person.id == land.person_id %}
+                        selected
+                    {% endif %}
+                >
+                    {{ person.full_name }} ({{ person.person_id }})
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Area Type</label>
+
+            <select name="area_type" required>
+
+                <option value="urban"
+                    {% if land.area_type == "urban" %}selected{% endif %}>
+                    Urban
+                </option>
+
+                <option value="rural"
+                    {% if land.area_type == "rural" %}selected{% endif %}>
+                    Rural
+                </option>
+
+                <option value="semi urban"
+                    {% if land.area_type == "semi urban" %}selected{% endif %}>
+                    Semi Urban
+                </option>
+
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Land Size</label>
+
+            <input
+                type="number"
+                step="0.01"
+                name="land_size"
+                value="{{ land.land_size }}"
+                required
+            >
+        </div>
+
+
+        <div class="form-group">
+            <label>Land Ownership</label>
+
+            <select name="land_ownership" required>
+
+                <option value="owned"
+                    {% if land.land_ownership == "owned" %}selected{% endif %}>
+                    Owned
+                </option>
+
+                <option value="leased"
+                    {% if land.land_ownership == "leased" %}selected{% endif %}>
+                    Leased
+                </option>
+
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Land Use</label>
+
+            <select name="land_use" required>
+
+                <option value="agriculture"
+                    {% if land.land_use == "agriculture" %}selected{% endif %}>
+                    Agriculture
+                </option>
+
+                <option value="commercial"
+                    {% if land.land_use == "commercial" %}selected{% endif %}>
+                    Commercial
+                </option>
+
+                <option value="residential"
+                    {% if land.land_use == "residential" %}selected{% endif %}>
+                    Residential
+                </option>
+
+            </select>
+        </div>
+
+
+        <button type="submit" class="add-btn">
+            Update Land Record
+        </button>
+    </form>
+</div>
+
+{% endblock %}
+{% block css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}">
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}">
+{% endblock %}

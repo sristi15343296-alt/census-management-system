@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Add Death Record{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Add Death Record</h1>
+
+<form class="citizen-form" method="POST">
+
+    <div class="form-section">
+        <h2>Death Information</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Person</label>
+                <select name="person_id" required>
+                    {% for person in persons %}
+                    <option value="{{ person.id }}">
+                        {{ person.full_name }} ({{ person.person_id }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Date of Death</label>
+                <input type="date" name="date_of_death" required>
+            </div>
+
+            <div>
+                <label>Cause of Death</label>
+                <input type="text" name="cause_of_death" required>
+            </div>
+
+            <div>
+                <label>Age at Death</label>
+                <input type="number" name="age_of_death" required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+
+                <select name="gender" required>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+
+            </div>
+
+        </div>
+    </div>
+
+    <button class="save-btn">Save Death Record</button>
+
+</form>
+
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/add_citizen.css') }}">
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Land Records{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+
+    <h1 class="page-title">Land Records</h1>
+
+    <a href="{{ url_for('add_land_page') }}" class="add-btn">
+        + Add Land Record
+    </a>
+
+</div>
+
+
+<div class="table-container">
+
+    <table class="citizen-table">
+
+        <thead>
+
+            <tr>
+                <th>Person ID</th>
+                <th>Name</th>
+                <th>Area Type</th>
+                <th>Land Size</th>
+                <th>Land Ownership</th>
+                <th>Land Use</th>
+                <th>Actions</th>
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for land_record in land %}
+
+            <tr>
+
+                <td>{{ land_record.person_id }}</td>
+
+                <td>{{ land_record.full_name }}</td>
+
+                <td>{{ land_record.area_type }}</td>
+
+                <td>{{ land_record.land_size }}</td>
+
+                <td>{{ land_record.land_ownership }}</td>
+
+                <td>{{ land_record.land_use }}</td>
+
+                <td>
+
+                    <a
+                        href="/land/edit/{{ land_record.id }}"
+                        class="edit-btn"
+                    >
+                        Edit
+                    </a>
+
+
+                    <a
+                        href="/land/delete/{{ land_record.id }}"
+                        class="delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this land record?')"
+                    >
+                        Delete
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}
+
+
+{% block css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}"
+>
+
+{% endblock %}

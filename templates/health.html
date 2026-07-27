@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Health Records{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Health Records</h1>
+
+    <a href="{{ url_for('add_health_page') }}" class="add-btn">
+        + Add Health Record
+    </a>
+</div>
+
+<div class="table-container">
+
+<table class="citizen-table">
+
+    <thead>
+        <tr>
+            <th>Health ID</th>
+            <th>Person ID</th>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Chronic Diseases</th>
+            <th>Disabilities</th>
+            <th>Vaccination</th>
+            <th>Hospital</th>
+            <th>Insurance</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for health in health %}
+
+    <tr>
+
+        <td>{{ health.health_id }}</td>
+        <td>{{ health.person_id }}</td>
+        <td>{{ health.full_name }}</td>
+        <td>{{ health.blood_group }}</td>
+        <td>{{ health.chronic_diseases }}</td>
+        <td>{{ health.disabilities }}</td>
+        <td>{{ health.vaccination_status }}</td>
+        <td>{{ health.hospital }}</td>
+        <td>{{ health.insurance_type }}</td>
+
+        <td>
+
+            <a href="/health/edit/{{ health.id }}" class="edit-btn">
+                Edit
+            </a>
+
+            <a href="/health/delete/{{ health.id }}"
+                class="delete-btn"
+                onclick="return confirm('Are you sure?')">
+                Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}
+
+{% block css %}
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/citizens.css') }}">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/household.css') }}">
+
+{% endblock %}

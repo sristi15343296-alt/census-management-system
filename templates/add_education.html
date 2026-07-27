@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Add Education Record{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Add Education Record</h1>
+
+<form class="citizen-form" method="POST">
+
+    <div class="form-section">
+        <h2>Education Information</h2>
+
+        <div class="form-grid">
+
+            <div>
+                <label>Person</label>
+
+                <select name="person_id" required>
+                    {% for person in persons %}
+                    <option value="{{ person.id }}">
+                        {{ person.full_name }} ({{ person.person_id }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Degree</label>
+
+                <select name="degree" required>
+                    <option value="Primary">Primary</option>
+                    <option value="Secondary">Secondary</option>
+                    <option value="Higher Secondary">Higher Secondary</option>
+                    <option value="Graduate">Graduate</option>
+                    <option value="Postgraduate">Postgraduate</option>
+                    <option value="Doctorate">Doctorate</option>
+                    <option value="None">None</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Institution</label>
+                <input type="text" name="institution" required>
+            </div>
+
+            <div>
+                <label>Subject</label>
+                <input type="text" name="subject" required>
+            </div>
+
+            <div>
+                <label>Completion Date</label>
+                <input type="text" name="completion_date" required>
+            </div>
+
+            <div>
+                <label>Languages Acquired</label>
+                <input type="text" name="languages_accquired" required>
+            </div>
+
+        </div>
+    </div>
+
+    <button class="save-btn">
+        Save Education Record
+    </button>
+
+</form>
+
+{% endblock %}
+
+{% block css %}
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/add_citizen.css') }}">
+{% endblock %}

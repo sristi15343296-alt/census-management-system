@@ -46,8 +46,15 @@
           <a href="/citizens/edit/{{ person.person_id }}"
             ><button class="edit-btn">Edit</button></a
           >
-
-          <button class="delete-btn">Delete</button>
+          <a
+            href="/citizens/delete/{{person.person_id}}"
+            class="delete-btn"
+            onclick="
+              return confirm('Are you sure you want to delete this citizen?');
+            "
+          >
+            Delete</a
+          >
         </td>
       </tr>
 

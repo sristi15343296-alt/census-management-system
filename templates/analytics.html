@@ -1,0 +1,329 @@
+{% extends "base.html" %}
+
+{% block title %}
+Analytics
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/analytics.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Analytics Dashboard</h1>
+    <p>Explore demographic and socioeconomic patterns in the census data.</p>
+</div>
+
+
+<!-- SUMMARY CARDS -->
+
+<div class="analytics-summary">
+
+    <div class="summary-card">
+        <h3>Total Citizens</h3>
+        <p id="totalCitizens">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Male Citizens</h3>
+        <p id="maleCitizens">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Female Citizens</h3>
+        <p id="femaleCitizens">0</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Employment Categories</h3>
+        <p id="employmentCategories">0</p>
+    </div>
+
+</div>
+
+
+<!-- CHART GRID -->
+
+<div class="analytics-grid">
+
+    <div class="chart-card">
+        <h2>Gender Distribution</h2>
+        <canvas id="genderChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Age Distribution</h2>
+        <canvas id="ageChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Education Distribution</h2>
+        <canvas id="educationChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Employment Status</h2>
+        <canvas id="employmentChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Marital Status</h2>
+        <canvas id="maritalChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Disability Distribution</h2>
+        <canvas id="disabilityChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Income Distribution</h2>
+        <canvas id="incomeChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Religion Distribution</h2>
+        <canvas id="religionChart"></canvas>
+    </div>
+
+    <div class="chart-card">
+        <h2>Caste Distribution</h2>
+        <canvas id="casteChart"></canvas>
+    </div>
+
+</div>
+
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const analyticsData = {{ analytics_data | tojson }};
+
+function getLabels(data) {
+
+    return data.map(item => item.label);
+
+}
+
+
+function getValues(data) {
+
+    return data.map(item => item.value);
+
+}
+
+
+function createPieChart(id, data) {
+
+    new Chart(document.getElementById(id), {
+
+        type: "doughnut",
+
+        data: {
+
+            labels: getLabels(data),
+
+            datasets: [{
+
+                data: getValues(data)
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom"
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+function createBarChart(id, labels, values) {
+
+    new Chart(document.getElementById(id), {
+
+        type: "bar",
+
+        data: {
+
+            labels: labels,
+
+            datasets: [{
+
+                data: values
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            scales: {
+
+                y: {
+
+                    beginAtZero: true
+
+                }
+
+            },
+
+            plugins: {
+
+                legend: {
+
+                    display: false
+
+                }
+
+            }
+
+        }
+
+    });
+
+}
+
+
+<!-- SUMMARY CARDS -->
+
+let totalCitizens = 0;
+
+analyticsData.gender.forEach(item => {
+
+    totalCitizens += item.value;
+
+});
+
+
+document.getElementById("totalCitizens").innerText = totalCitizens;
+
+
+analyticsData.gender.forEach(item => {
+
+    if (item.label === "Male") {
+
+        document.getElementById("maleCitizens").innerText = item.value;
+
+    }
+
+    if (item.label === "Female") {
+
+        document.getElementById("femaleCitizens").innerText = item.value;
+
+    }
+
+});
+
+
+document.getElementById("employmentCategories").innerText =
+    analyticsData.employment.length;
+
+
+<!-- CHARTS -->
+
+createPieChart(
+
+    "genderChart",
+
+    analyticsData.gender
+
+);
+
+
+createBarChart(
+
+    "ageChart",
+
+    Object.keys(analyticsData.age),
+
+    Object.values(analyticsData.age)
+
+);
+
+
+createPieChart(
+
+    "educationChart",
+
+    analyticsData.education
+
+);
+
+
+createPieChart(
+
+    "employmentChart",
+
+    analyticsData.employment
+
+);
+
+
+createPieChart(
+
+    "maritalChart",
+
+    analyticsData.marital_status
+
+);
+
+
+createPieChart(
+
+    "disabilityChart",
+
+    analyticsData.disability
+
+);
+
+
+createBarChart(
+
+    "incomeChart",
+
+    Object.keys(analyticsData.income),
+
+    Object.values(analyticsData.income)
+
+);
+
+
+createPieChart(
+
+    "religionChart",
+
+    analyticsData.religion
+
+);
+
+
+createPieChart(
+
+    "casteChart",
+
+    analyticsData.caste
+
+);
+
+</script>
+
+{% endblock %}

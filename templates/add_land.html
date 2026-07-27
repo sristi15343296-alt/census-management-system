@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Add Land Record{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Add Land Record</h1>
+</div>
+
+<div class="form-container">
+
+    <form method="POST">
+
+        <div class="form-group">
+            <label>Person</label>
+
+            <select name="person_id" required>
+
+                {% for person in persons %}
+
+                <option value="{{ person.id }}">
+                    {{ person.full_name }} ({{ person.person_id }})
+                </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+
+        <div>
+            <label>Area Type</label>
+            <select name="area_type" required>
+                <option value="">Select Area Type</option>
+                <option value="urban">Urban</option>
+                <option value="rural">Rural</option>
+                <option value="semi urban">Semi Urban</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Land Size</label>
+
+            <input
+                type="number"
+                step="0.01"
+                name="land_size"
+                required
+            >
+        </div>
+
+
+        <div>
+            <label>Land Ownership</label>
+
+            <select name="land_ownership" required>
+                <option value="">Select Ownership</option>
+                <option value="owned">Owned</option>
+                <option value="leased">Leased</option>
+            </select>
+        </div>
+
+
+        <div class="form-group">
+            <label>Land Use</label>
+                <select name="land_use" required>
+                    <option value="">Select Land Use</option>
+                    <option value="agriculture">Agriculture</option>
+                    <option value="commercial">Commercial</option>
+                    <option value="residential">Residential</option>
+                </select>
+
+        </div>
+        <button type="submit" class="add-btn">
+            Save Land Record
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}
+
+
+{% block css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}">
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}">
+
+{% endblock %}

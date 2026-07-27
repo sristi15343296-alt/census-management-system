@@ -1,153 +1,151 @@
-import matplotlib.pyplot as plt
 from databases import get_connection
-def analytics():
+
+
+def get_analytics_data():
+
     conn = get_connection()
-    cursor = conn.cursor()
-    while True:
-        print()
-        print("--" * 50)
-        print("ANALYTICS")
-        print("--" * 50)
-        print()
-        print("1. Gender Distribution")
-        print("2. Age Distribution")
-        print("3. Education Distribution")
-        print("4. Occupation Distribution")
-        print("5. Marital Status Distribution")
-        print("6. Disability Distribution")
-        print("7. Income Distribution")
-        print("8. Religion Distribution")
-        print("9. Caste Distribution")
-        print("10. Exit")
-        print()
-        choice = int(input("enter your choice: "))
-        if choice == 1:
-            cursor.execute("SELECT gender, COUNT(*) FROM persons GROUP BY gender")
-            data = cursor.fetchall()
-            labels = [str(r[0]) for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Gender Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 2:
-            cursor.execute("SELECT age FROM persons")
-            data = cursor.fetchall()
-            d1 = d2 = d3 = d4 = d5 = d6 = 0
-            for row in data:
-                age = row[0]
-                if age is not None:
-                    if 0 <= age <= 10:
-                        d1 += 1
-                    elif 11 <= age <= 18:
-                        d2 += 1
-                    elif 19 <= age <= 30:
-                        d3 += 1
-                    elif 31 <= age <= 60:
-                        d4 += 1
-                    elif 61 <= age <= 75:
-                        d5 += 1
-                    elif 76 <= age <= 100:
-                        d6 += 1
-            plt.figure()
-            plt.bar(
-                ["0-10", "11-18", "19-30", "31-60", "61-75", "76-100"],
-                [d1, d2, d3, d4, d5, d6],
-            )
-            plt.title("Age Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 3:
-            cursor.execute("SELECT degree, COUNT(*) FROM education GROUP BY degree")
-            data = cursor.fetchall()
-            labels = [str(r[0]) for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Education Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 4:
-            cursor.execute(
-                "SELECT employment_status, COUNT(*) FROM EMPLOYMENT GROUP BY employment_status"
-            )
-            data = cursor.fetchall()
-            labels = [str(r[0]) for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Occupation Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 5:
-            cursor.execute(
-                "SELECT marital_status, COUNT(*) FROM persons GROUP BY marital_status"
-            )
-            data = cursor.fetchall()
-            labels = [str(r[0]) for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Marital Status Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 6:
-            cursor.execute(
-                "SELECT disability, COUNT(*) FROM persons GROUP BY disability"
-            )
-            data = cursor.fetchall()
-            labels = [str(r[0]) for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Disability Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 7:
-            cursor.execute("SELECT annual_income FROM EMPLOYMENT")
-            data = cursor.fetchall()
-            d1 = d2 = d3 = d4 = 0
-            for row in data:
-                income = float(row[0])
-                if 0 <= income <= 100000:
-                    d1 += 1
-                elif 100001 <= income <= 1000000:
-                    d2 += 1
-                elif 1000001 <= income <= 5000000:
-                    d3 += 1
-                elif 5000001 <= income <= 10000000:
-                    d4 += 1
-            plt.figure()
-            plt.bar(
-                ["0-1lakh", "1lakh-10lakh", "10lakh-50lakh", "50lakh-1cr"],
-                [d1, d2, d3, d4],
-            )
-            plt.title("Income Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 8:
-            cursor.execute("SELECT religion, COUNT(*) FROM persons GROUP BY religion")
-            data = cursor.fetchall()
-            labels = [str(r[0]) if r[0] else "Unknown" for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Religion Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 9:
-            cursor.execute("SELECT caste, COUNT(*) FROM persons GROUP BY caste")
-            data = cursor.fetchall()
-            labels = [str(r[0]) for r in data]
-            values = [r[1] for r in data]
-            plt.figure()
-            plt.pie(values, labels=labels, autopct="%1.1f%%")
-            plt.title("Caste Distribution")
-            plt.show()
-            print("\n" + "--" * 50)
-        elif choice == 10:
-            conn.close()
-            break
-        else:
-            print("Invalid Choice")
+    cursor = conn.cursor(dictionary=True)
+
+    analytics = {}
+
+    # 1. Gender Distribution
+    cursor.execute("""
+        SELECT gender AS label, COUNT(*) AS value
+        FROM persons
+        GROUP BY gender
+    """)
+
+    analytics["gender"] = cursor.fetchall()
+
+    # 2. Age Distribution
+    cursor.execute("""
+        SELECT age
+        FROM persons
+        WHERE age IS NOT NULL
+    """)
+
+    ages = cursor.fetchall()
+
+    age_distribution = {
+        "0-10": 0,
+        "11-18": 0,
+        "19-30": 0,
+        "31-60": 0,
+        "61-75": 0,
+        "76-100": 0,
+    }
+
+    for row in ages:
+        age = row["age"]
+
+        if 0 <= age <= 10:
+            age_distribution["0-10"] += 1
+
+        elif 11 <= age <= 18:
+            age_distribution["11-18"] += 1
+
+        elif 19 <= age <= 30:
+            age_distribution["19-30"] += 1
+
+        elif 31 <= age <= 60:
+            age_distribution["31-60"] += 1
+
+        elif 61 <= age <= 75:
+            age_distribution["61-75"] += 1
+
+        elif 76 <= age <= 100:
+            age_distribution["76-100"] += 1
+
+    analytics["age"] = age_distribution
+
+    # 3. Education Distribution
+    cursor.execute("""
+        SELECT degree AS label, COUNT(*) AS value
+        FROM education
+        GROUP BY degree
+    """)
+
+    analytics["education"] = cursor.fetchall()
+
+    # 4. Employment Status
+    cursor.execute("""
+        SELECT employment_status AS label, COUNT(*) AS value
+        FROM employment
+        GROUP BY employment_status
+    """)
+
+    analytics["employment"] = cursor.fetchall()
+
+    # 5. Marital Status
+    cursor.execute("""
+        SELECT marital_status AS label, COUNT(*) AS value
+        FROM persons
+        GROUP BY marital_status
+    """)
+
+    analytics["marital_status"] = cursor.fetchall()
+
+    # 6. Disability
+    cursor.execute("""
+        SELECT disability AS label, COUNT(*) AS value
+        FROM persons
+        GROUP BY disability
+    """)
+
+    analytics["disability"] = cursor.fetchall()
+
+    # 7. Income Distribution
+    cursor.execute("""
+        SELECT annual_income
+        FROM employment
+        WHERE annual_income IS NOT NULL
+    """)
+
+    incomes = cursor.fetchall()
+
+    income_distribution = {
+        "0-1 Lakh": 0,
+        "1-10 Lakh": 0,
+        "10-50 Lakh": 0,
+        "50 Lakh-1 Crore": 0,
+    }
+
+    for row in incomes:
+        income = float(row["annual_income"])
+
+        if 0 <= income <= 100000:
+            income_distribution["0-1 Lakh"] += 1
+
+        elif 100001 <= income <= 1000000:
+            income_distribution["1-10 Lakh"] += 1
+
+        elif 1000001 <= income <= 5000000:
+            income_distribution["10-50 Lakh"] += 1
+
+        elif 5000001 <= income <= 10000000:
+            income_distribution["50 Lakh-1 Crore"] += 1
+
+    analytics["income"] = income_distribution
+
+    # 8. Religion
+    cursor.execute("""
+        SELECT religion AS label, COUNT(*) AS value
+        FROM persons
+        GROUP BY religion
+    """)
+
+    analytics["religion"] = cursor.fetchall()
+
+    # 9. Caste
+    cursor.execute("""
+        SELECT caste AS label, COUNT(*) AS value
+        FROM persons
+        GROUP BY caste
+    """)
+
+    analytics["caste"] = cursor.fetchall()
+
+    cursor.close()
+    conn.close()
+
+    return analytics

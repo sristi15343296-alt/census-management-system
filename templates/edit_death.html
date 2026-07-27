@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Edit Death Record{% endblock %}
+{% block content %}
+
+<h1 class="page-title">Edit Death Record</h1>
+<form class="citizen-form" method="POST">
+    <div class="form-section">
+        <h2>Death Information</h2>
+        <div class="form-grid">
+            <div>
+                <label>Person</label>
+                <select name="person_id" required>
+                    {% for person in persons %}
+                    <option value="{{ person.id }}"
+                        {% if person.id == death.person_id %}selected{% endif %}>
+                        {{ person.full_name }} ({{ person.person_id }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Date of Death</label>
+                <input
+                    type="date"
+                    name="date_of_death"
+                    value="{{ death.date_of_death }}"
+                    required>
+            </div>
+
+            <div>
+                <label>Cause of Death</label>
+
+                <input
+                    type="text"
+                    name="cause_of_death"
+                    value="{{ death.cause_of_death }}"
+                    required>
+            </div>
+
+            <div>
+                <label>Age of Death</label>
+
+                <input
+                    type="number"
+                    name="age_of_death"
+                    value="{{ death.age_of_death }}"
+                    required>
+            </div>
+
+            <div>
+                <label>Gender</label>
+                <select name="gender" required>
+                    <option value="Male"
+                        {% if death.gender == "Male" %}selected{% endif %}>
+                        Male
+                    </option>
+
+                    <option value="Female"
+                        {% if death.gender == "Female" %}selected{% endif %}>
+                        Female
+                    </option>
+
+                    <option value="Other"
+                        {% if death.gender == "Other" %}selected{% endif %}>
+                        Other
+                    </option>
+
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <button type="submit" class="save-btn">
+        Update Death Record
+    </button>
+
+</form>
+
+{% endblock %}
+
+{% block css %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/add_citizen.css') }}">
+{% endblock %}

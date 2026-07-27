@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}
+Reports
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/reports.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1 class="page-title">Reports Dashboard</h1>
+    <p>Generate and view detailed census records.</p>
+</div>
+
+
+<div class="reports-layout">
+
+    <!-- REPORT MENU -->
+
+    <div class="report-menu">
+
+        <h2>Select Report</h2>
+
+        <a href="{{ url_for('reports_page', type='citizens') }}">
+            Citizens
+        </a>
+
+        <a href="{{ url_for('reports_page', type='births') }}">
+            Birth Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='deaths') }}">
+            Death Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='migrations') }}">
+            Migration Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='employment') }}">
+            Employment Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='education') }}">
+            Education Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='health') }}">
+            Health Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='land') }}">
+            Land Records
+        </a>
+
+        <a href="{{ url_for('reports_page', type='vehicles') }}">
+            Vehicle Records
+        </a>
+
+    </div>
+
+
+    <!-- REPORT TABLE -->
+
+    <div class="report-content">
+
+        <h2>
+            {{ report_type.replace("_", " ").title() }} Report
+        </h2>
+
+
+        {% if report_data %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        {% for column in report_data[0].keys() %}
+
+                        <th>
+                            {{ column.replace("_", " ").title() }}
+                        </th>
+
+                        {% endfor %}
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for row in report_data %}
+
+                    <tr>
+
+                        {% for value in row.values() %}
+
+                        <td>
+                            {{ value if value is not none else "N/A" }}
+                        </td>
+
+                        {% endfor %}
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p class="no-data">
+            No records found.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
