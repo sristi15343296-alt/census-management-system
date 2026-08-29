@@ -1,37 +1,419 @@
-{% extends "base.html" %} {% block title %} Dashboard {% endblock %} {% block
-css %}
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+
+{% block css %}
+
 <link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/dashboard.css') }}"
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}"
 />
-{% endblock %} {% block content %}
 
-<h1 class="page-title">Dashboard</h1>
+{% endblock %}
 
-<div class="cards">
-  <div class="card">
-    <i class="fa-solid fa-users"></i>
-    <h2>{{stats.persons}}</h2>
-    <p>Citizens</p>
-  </div>
 
-  <div class="card">
-    <i class="fa-solid fa-house-user"></i>
-    <h2>{{stats.households}}</h2>
-    <p>Households</p>
-  </div>
+{% block content %}
 
-  <div class="card">
-    <i class="fa-solid fa-baby"></i>
-    <h2>{{stats.births}}</h2>
-    <p>Births</p>
-  </div>
 
-  <div class="card">
-    <i class="fa-solid fa-cross"></i>
-    <h2>{{stats.deaths}}</h2>
-    <p>Deaths</p>
-  </div>
+<!-- =========================
+     DASHBOARD HEADER
+========================= -->
+
+<div class="dashboard-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Dashboard
+        </h1>
+
+        <p class="page-subtitle">
+            Welcome to the Census Management System.
+            Here's an overview of the current census data.
+        </p>
+
+    </div>
+
 </div>
+
+
+
+<!-- =========================
+     STATISTICS CARDS
+========================= -->
+
+<div class="dashboard-cards">
+
+
+    <!-- CITIZENS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-top">
+
+            <div class="card-icon citizens-icon">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <span class="card-label">
+                Citizens
+            </span>
+
+        </div>
+
+
+        <div class="card-value">
+            {{ stats.persons }}
+        </div>
+
+
+        <p class="card-description">
+            Registered citizens
+        </p>
+
+
+        <a
+            href="{{ url_for('citizens') }}"
+            class="card-link"
+        >
+            View Citizens
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+
+    <!-- HOUSEHOLDS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-top">
+
+            <div class="card-icon households-icon">
+                <i class="fa-solid fa-house-user"></i>
+            </div>
+
+            <span class="card-label">
+                Households
+            </span>
+
+        </div>
+
+
+        <div class="card-value">
+            {{ stats.households }}
+        </div>
+
+
+        <p class="card-description">
+            Registered households
+        </p>
+
+
+        <a
+            href="{{ url_for('households') }}"
+            class="card-link"
+        >
+            View Households
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+
+    <!-- BIRTHS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-top">
+
+            <div class="card-icon births-icon">
+                <i class="fa-solid fa-baby"></i>
+            </div>
+
+            <span class="card-label">
+                Births
+            </span>
+
+        </div>
+
+
+        <div class="card-value">
+            {{ stats.births }}
+        </div>
+
+
+        <p class="card-description">
+            Recorded births
+        </p>
+
+
+        <a
+            href="{{ url_for('births') }}"
+            class="card-link"
+        >
+            View Births
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+
+
+    <!-- DEATHS -->
+
+    <div class="dashboard-card">
+
+        <div class="card-top">
+
+            <div class="card-icon deaths-icon">
+                <i class="fa-solid fa-cross"></i>
+            </div>
+
+            <span class="card-label">
+                Deaths
+            </span>
+
+        </div>
+
+
+        <div class="card-value">
+            {{ stats.deaths }}
+        </div>
+
+
+        <p class="card-description">
+            Recorded deaths
+        </p>
+
+
+        <a
+            href="{{ url_for('deaths') }}"
+            class="card-link"
+        >
+            View Deaths
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     LOWER DASHBOARD
+========================= -->
+
+<div class="dashboard-lower">
+
+
+    <!-- QUICK ACTIONS -->
+
+    <div class="dashboard-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <p>
+                    Frequently used options
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-bolt"></i>
+
+        </div>
+
+
+        <div class="quick-actions">
+
+
+            <a
+                href="{{ url_for('add_citizen') }}"
+                class="quick-action"
+            >
+
+                <div class="quick-action-icon">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Add Citizen
+                    </strong>
+
+                    <span>
+                        Register a new citizen
+                    </span>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('citizens') }}"
+                class="quick-action"
+            >
+
+                <div class="quick-action-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Manage Citizens
+                    </strong>
+
+                    <span>
+                        View and edit records
+                    </span>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('households') }}"
+                class="quick-action"
+            >
+
+                <div class="quick-action-icon">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+
+                <div>
+
+                    <strong>
+                        Households
+                    </strong>
+
+                    <span>
+                        Manage household records
+                    </span>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right action-arrow"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- SYSTEM OVERVIEW -->
+
+    <div class="dashboard-panel">
+
+        <div class="panel-header">
+
+            <div>
+
+                <h2>
+                    System Overview
+                </h2>
+
+                <p>
+                    Current database summary
+                </p>
+
+            </div>
+
+            <i class="fa-solid fa-chart-pie"></i>
+
+        </div>
+
+
+        <div class="overview-list">
+
+
+            <div class="overview-item">
+
+                <div class="overview-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="overview-info">
+
+                    <span>
+                        Total Citizens
+                    </span>
+
+                    <strong>
+                        {{ stats.persons }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="overview-item">
+
+                <div class="overview-icon">
+                    <i class="fa-solid fa-house-user"></i>
+                </div>
+
+                <div class="overview-info">
+
+                    <span>
+                        Total Households
+                    </span>
+
+                    <strong>
+                        {{ stats.households }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="overview-item">
+
+                <div class="overview-icon">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <div class="overview-info">
+
+                    <span>
+                        Population Records
+                    </span>
+
+                    <strong>
+                        {{ stats.persons }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
 
 {% endblock %}

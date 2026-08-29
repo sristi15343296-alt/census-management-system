@@ -1,121 +1,252 @@
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}Census Management System{% endblock %}</title>
 
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>
+        {% block title %}
+            Census Management System
+        {% endblock %}
+    </title>
+
+
+    <!-- Google Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
     <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
     />
 
     <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
     />
 
+
+    <!-- Flatpickr CSS -->
+
     <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/base.css') }}"
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
     />
+
+
+    <!-- Font Awesome -->
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+
+
+    <!-- Base CSS -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/base.css') }}"
+    />
+
+
+    <!-- Page Specific CSS -->
 
     {% block css %}{% endblock %}
-  </head>
-  <body>
+
+</head>
+
+
+<body>
+
     <div class="wrapper">
-      <aside class="sidebar">
-        <div class="logo">
-          <i class="fa-solid fa-building-columns"></i>
-          <h2>CMS</h2>
-        </div>
-        <ul>
-          <li>
-            <a href="{{url_for('dashboard')}}">
-              <i class="fa-solid fa-house"></i>
-              <span>Dashboard</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('citizens')}}">
-              <i class="fa-solid fa-users"></i>
-              <span>Citizens</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('households')}}">
-              <i class="fa-solid fa-house-user"></i>
-              <span>Households</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('births')}}">
-              <i class="fa-solid fa-baby"></i>
-              <span>Births</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('deaths')}}">
-              <i class="fa-solid fa-cross"></i>
-              <span>Deaths</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('migration')}}">
-              <i class="fa-solid fa-truck-moving"></i>
-              <span>Migration</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('employment')}}">
-              <i class="fa-solid fa-briefcase"></i>
-              <span>Employment</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('education')}}">
-              <i class="fa-solid fa-graduation-cap"></i>
-              <span>Education</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('health')}}">
-              <i class="fa-solid fa-heart-pulse"></i>
-              <span>Health</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('analytics_page')}}">
-              <i class="fa-solid fa-chart-line"></i>
-              <span>Analytics</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('reports_page')}}">
-              <i class="fa-solid fa-file-lines"></i>
-              <span>Reports</span>
-            </a>
-          </li>
-          <li>
-            <a href="{{url_for('logout')}}">
-              <i class="fa-solid fa-right-from-bracket"></i>
-              <span>Logout</span>
-            </a>
-          </li>
-        </ul>
-      </aside>
-      <main class="main-content">
-        <nav class="navbar">
-          <h2>Census Management System</h2>
-          <div class="profile">
-            <i class="fa-solid fa-bell"></i>
-            <i class="fa-solid fa-user-circle"></i>
-          </div>
-        </nav>
-        <section class="content">{% block content %} {% endblock %}</section>
-      </main>
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+          <div class="logo">
+            <i class="fa-solid fa-building-columns"></i>
+              <h2>CMS</h2>
+            </div>
+            <ul>
+              <li>
+                <a href="{{ url_for('dashboard') }}">
+                  <i class="fa-solid fa-house"></i>
+                  <span>Dashboard</span>
+                </a>
+              </li>
+
+              <li>
+                <a href="{{ url_for('citizens') }}">
+                  <i class="fa-solid fa-users"></i>
+                    <span>Citizens</span>
+                </a>
+              </li>
+
+
+                <li>
+                    <a href="{{ url_for('households') }}">
+                        <i class="fa-solid fa-house-user"></i>
+                        <span>Households</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('births') }}">
+                        <i class="fa-solid fa-baby"></i>
+                        <span>Births</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('deaths') }}">
+                        <i class="fa-solid fa-cross"></i>
+                        <span>Deaths</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('migration') }}">
+                        <i class="fa-solid fa-truck-moving"></i>
+                        <span>Migration</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('employment') }}">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Employment</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('education') }}">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Education</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('health') }}">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                        <span>Health</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('analytics_page') }}">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('reports_page') }}">
+                        <i class="fa-solid fa-file-lines"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+
+
+                <li>
+                    <a href="{{ url_for('logout') }}">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+
+            <!-- NAVBAR -->
+
+            <nav class="navbar">
+
+                <h2>Census Management System</h2>
+
+                <div class="profile">
+
+                    <i class="fa-solid fa-bell"></i>
+
+                    <i class="fa-solid fa-user-circle"></i>
+
+                </div>
+
+            </nav>
+
+
+            <!-- PAGE CONTENT -->
+
+            <section class="content">
+
+
+                <!-- FLASH MESSAGES -->
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+
+                    {% if messages %}
+
+                        {% for category, message in messages %}
+
+                            <div class="flash-message {{ category }}">
+
+                                {{ message }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% endif %}
+
+                {% endwith %}
+                {% block content %}{% endblock %}
+            </section>
+        </main>
     </div>
-  </body>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    {% block scripts %}
+<script>
+function toggleSection(id) {
+    const section = document.getElementById(id);
+
+    if (section) {
+        section.classList.toggle("show");
+    }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dob = document.getElementById("dob");
+
+    if (dob) {
+        flatpickr(dob, {
+            dateFormat: "Y-m-d",
+            maxDate: "today",
+            disableMobile: true,
+            animate: true
+        });
+    }
+
+});
+</script>
+{% endblock %}
+</body>
 </html>

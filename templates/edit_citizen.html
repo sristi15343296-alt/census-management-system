@@ -1,121 +1,748 @@
-{% extends "base.html" %} {% block title %}Add Citizen{% endblock %} {% block
-content %}
+{% extends "base.html" %}
 
-<h1 class="page-title">Edit Citizen Details</h1>
-
-<form class="citizen-form" method="POST" action="/citizens/edit/{{ person.person_id }}">
-  <div class="form-section">
-    <h2>Personal Information</h2>
-    <div class="form-grid">
-        <div>
-            <label>Person ID</label>
-            <input 
-                type="text" 
-                name="person_id" 
-                value="{{person.person_id}}"readonly>
-        </div>
-
-        <div>
-            <label>Full Name</label>
-            <input
-                type="text" 
-                name="full_name" 
-                value="{{person.full_name}}" />
-        </div>
-
-        <div>
-            <label>Date of Birth</label>
-            <input 
-                type="date" 
-                name="dob" 
-                value="{{person.dob}}" />
-        </div>
-
-        <div>
-            <label>Gender</label>
-            <select name="gender" required>
-                <option value="Male" {% if person.gender == "Male" %}selected{% endif %}>Male</option>
-                <option value="Female" {% if person.gender == "Female" %}selected{% endif %}>Female</option>
-                <option value="Other" {% if person.gender == "Other" %}selected{% endif %}>Other</option>
-            </select>
-        </div>
-
-        <div>
-            <label>Age</label>
-            <input 
-                type="number"
-                name="age" 
-                value="{{person.age}}"/>
-        </div>
-
-        <div>
-            <label>Aadhaar Number</label>
-            <input
-                type="text"
-                name="aadhaar" 
-                value="{{person.aadhaar}}"/>
-        </div>
-
-        <div>
-            <label>Mobile </label>
-            <input 
-                type="text" 
-                name="mobile" 
-                value="{{person.mobile}}" />
-        </div>
-
-        <div>
-            <label>Email</label>
-            <input 
-                type="email" 
-                name="email" 
-                value="{{person.email}}" />
+{% block title %}Edit Citizen{% endblock %}
 
 
+{% block css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/add_citizen.css') }}"
+/>
+
+{% endblock %}
+
+
+{% block content %}
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
+<div class="citizen-page-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Edit Citizen
+        </h1>
+
+        <p class="page-subtitle">
+            Update the details of the registered citizen.
+        </p>
 
     </div>
+
+
+    <a
+        href="{{ url_for('citizens') }}"
+        class="back-btn"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Citizens
+
+    </a>
+
 </div>
 
-<div class="form-section">
-    <h2>Identity Details</h2>
 
-    <!-- Aadhaar -->
-    <!-- Religion -->
-    <!-- Caste -->
-</div>
+<form
+    class="citizen-form"
+    method="POST"
+    action="{{ url_for('edit_citizen', person_id=person.person_id) }}"
+>
 
-<div class="form-section">
-    <h2>Education & Employment</h2>
 
-    <!-- Education -->
-    <!-- Occupation -->
-    <!-- Annual Income -->
-</div>
+    <!-- =========================
+         PERSONAL INFORMATION
+    ========================== -->
 
-<div class="form-section">
-    <h2>Contact Information</h2>
+    <div class="form-section">
 
-    <!-- Mobile -->
-    <!-- Email -->
-    <!-- District -->
-    <!-- State -->
-</div>
+        <div class="section-heading">
 
-<div class="form-section">
-    <h2>Other Details</h2>
+            <div class="section-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
 
-    <!-- Marital Status -->
-    <!-- Disability -->
-</div>
+            <h2>Personal Information</h2>
 
-<button class="save-btn">
-    Save Citizen
-</button>
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <!-- Person ID -->
+
+            <div class="form-group">
+
+                <label>
+                    Person ID
+                </label>
+
+                <input
+                    type="text"
+                    name="person_id"
+                    value="{{ person.person_id }}"
+                    readonly
+                />
+
+            </div>
+
+
+            <!-- Full Name -->
+
+            <div class="form-group">
+
+                <label>
+                    Full Name <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="full_name"
+                    value="{{ person.full_name }}"
+                    required
+                />
+
+            </div>
+
+
+            <!-- Date of Birth -->
+
+            <div class="form-group">
+
+                <label>
+                    Date of Birth <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="dob"
+                    name="dob"
+                    value="{{ person.dob }}"
+                    required
+                />
+
+            </div>
+
+
+            <!-- Gender -->
+
+            <div class="form-group">
+
+                <label>
+                    Gender <span>*</span>
+                </label>
+
+                <select
+                    name="gender"
+                    required
+                >
+
+                    <option
+                        value="Male"
+                        {% if person.gender == "Male" %}
+                        selected
+                        {% endif %}
+                    >
+                        Male
+                    </option>
+
+
+                    <option
+                        value="Female"
+                        {% if person.gender == "Female" %}
+                        selected
+                        {% endif %}
+                    >
+                        Female
+                    </option>
+
+
+                    <option
+                        value="Other"
+                        {% if person.gender == "Other" %}
+                        selected
+                        {% endif %}
+                    >
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Age -->
+
+            <div class="form-group">
+
+                <label>
+                    Age <span>*</span>
+                </label>
+
+                <input
+                    type="number"
+                    name="age"
+                    value="{{ person.age }}"
+                    min="0"
+                    max="120"
+                    required
+                />
+
+            </div>
+
+
+            <!-- Aadhaar -->
+
+            <div class="form-group">
+
+                <label>
+                    Aadhaar Number <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="aadhaar"
+                    value="{{ person.aadhaar }}"
+                    maxlength="12"
+                    required
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         CONTACT INFORMATION
+    ========================== -->
+
+    <div class="form-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+                <i class="fa-solid fa-address-book"></i>
+            </div>
+
+            <h2>Contact Information</h2>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <!-- Mobile -->
+
+            <div class="form-group">
+
+                <label>
+                    Mobile Number <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="mobile"
+                    value="{{ person.mobile }}"
+                    maxlength="10"
+                    required
+                />
+
+            </div>
+
+
+            <!-- Email -->
+
+            <div class="form-group">
+
+                <label>
+                    Email Address <span>*</span>
+                </label>
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ person.email }}"
+                    required
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         IDENTITY DETAILS
+    ========================== -->
+
+    <div
+        class="future-section"
+        onclick="toggleSection('identity-details')"
+    >
+
+        <i class="fa-solid fa-id-card"></i>
+
+        <span>
+            Identity Details
+        </span>
+
+        <i class="fa-solid fa-chevron-down arrow"></i>
+
+    </div>
+
+
+    <div
+        id="identity-details"
+        class="expandable-content"
+    >
+
+        <div class="form-grid">
+
+
+            <!-- Religion -->
+
+            <div class="form-group">
+
+                <label>
+                    Religion
+                </label>
+
+                <select name="religion">
+
+                    <option value="">
+                        Select Religion
+                    </option>
+
+                    <option
+                        value="Hindu"
+                        {% if person.religion == "Hindu" %}selected{% endif %}
+                    >
+                        Hindu
+                    </option>
+
+                    <option
+                        value="Muslim"
+                        {% if person.religion == "Muslim" %}selected{% endif %}
+                    >
+                        Muslim
+                    </option>
+
+                    <option
+                        value="Christian"
+                        {% if person.religion == "Christian" %}selected{% endif %}
+                    >
+                        Christian
+                    </option>
+
+                    <option
+                        value="Sikh"
+                        {% if person.religion == "Sikh" %}selected{% endif %}
+                    >
+                        Sikh
+                    </option>
+
+                    <option
+                        value="Buddhist"
+                        {% if person.religion == "Buddhist" %}selected{% endif %}
+                    >
+                        Buddhist
+                    </option>
+
+                    <option
+                        value="Jain"
+                        {% if person.religion == "Jain" %}selected{% endif %}
+                    >
+                        Jain
+                    </option>
+
+                    <option
+                        value="Other"
+                        {% if person.religion == "Other" %}selected{% endif %}
+                    >
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Caste -->
+
+            <div class="form-group">
+
+                <label>
+                    Caste
+                </label>
+
+                <select name="caste">
+
+                    <option value="">
+                        Select Caste
+                    </option>
+
+                    <option
+                        value="General"
+                        {% if person.caste == "General" %}selected{% endif %}
+                    >
+                        General
+                    </option>
+
+                    <option
+                        value="OBC"
+                        {% if person.caste == "OBC" %}selected{% endif %}
+                    >
+                        OBC
+                    </option>
+
+                    <option
+                        value="SC"
+                        {% if person.caste == "SC" %}selected{% endif %}
+                    >
+                        SC
+                    </option>
+
+                    <option
+                        value="ST"
+                        {% if person.caste == "ST" %}selected{% endif %}
+                    >
+                        ST
+                    </option>
+
+                    <option
+                        value="Other"
+                        {% if person.caste == "Other" %}selected{% endif %}
+                    >
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Marital Status -->
+
+            <div class="form-group">
+
+                <label>
+                    Marital Status
+                </label>
+
+                <select name="marital_status">
+
+                    <option value="">
+                        Select Marital Status
+                    </option>
+
+                    <option
+                        value="Single"
+                        {% if person.marital_status == "Single" %}selected{% endif %}
+                    >
+                        Single
+                    </option>
+
+                    <option
+                        value="Married"
+                        {% if person.marital_status == "Married" %}selected{% endif %}
+                    >
+                        Married
+                    </option>
+
+                    <option
+                        value="Divorced"
+                        {% if person.marital_status == "Divorced" %}selected{% endif %}
+                    >
+                        Divorced
+                    </option>
+
+                    <option
+                        value="Widowed"
+                        {% if person.marital_status == "Widowed" %}selected{% endif %}
+                    >
+                        Widowed
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Disability -->
+
+            <div class="form-group">
+
+                <label>
+                    Disability
+                </label>
+
+                <input
+                    type="text"
+                    name="disability"
+                    value="{{ person.disability or '' }}"
+                    placeholder="Enter disability details"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         EDUCATION & EMPLOYMENT
+    ========================== -->
+
+    <div
+        class="future-section"
+        onclick="toggleSection('education-employment')"
+    >
+
+        <i class="fa-solid fa-graduation-cap"></i>
+
+        <span>
+            Education & Employment
+        </span>
+
+        <i class="fa-solid fa-chevron-down arrow"></i>
+
+    </div>
+
+
+    <div
+        id="education-employment"
+        class="expandable-content"
+    >
+
+        <div class="form-grid">
+
+
+            <!-- Education -->
+
+            <div class="form-group">
+
+                <label>
+                    Education
+                </label>
+
+                <select name="education">
+
+                    <option value="">
+                        Select Education
+                    </option>
+
+                    <option
+                        value="None"
+                        {% if person.education == "None" %}selected{% endif %}
+                    >
+                        None
+                    </option>
+
+                    <option
+                        value="Primary"
+                        {% if person.education == "Primary" %}selected{% endif %}
+                    >
+                        Primary
+                    </option>
+
+                    <option
+                        value="Secondary"
+                        {% if person.education == "Secondary" %}selected{% endif %}
+                    >
+                        Secondary
+                    </option>
+
+                    <option
+                        value="Higher Secondary"
+                        {% if person.education == "Higher Secondary" %}selected{% endif %}
+                    >
+                        Higher Secondary
+                    </option>
+
+                    <option
+                        value="Graduate"
+                        {% if person.education == "Graduate" %}selected{% endif %}
+                    >
+                        Graduate
+                    </option>
+
+                    <option
+                        value="Postgraduate"
+                        {% if person.education == "Postgraduate" %}selected{% endif %}
+                    >
+                        Postgraduate
+                    </option>
+
+                    <option
+                        value="Doctorate"
+                        {% if person.education == "Doctorate" %}selected{% endif %}
+                    >
+                        Doctorate
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- Occupation -->
+
+            <div class="form-group">
+
+                <label>
+                    Occupation
+                </label>
+
+                <input
+                    type="text"
+                    name="occupation"
+                    value="{{ person.occupation or '' }}"
+                    placeholder="Enter occupation"
+                />
+
+            </div>
+
+
+            <!-- Annual Income -->
+
+            <div class="form-group">
+
+                <label>
+                    Annual Income
+                </label>
+
+                <input
+                    type="number"
+                    name="annual_income"
+                    value="{{ person.annual_income or 0 }}"
+                    min="0"
+                    step="0.01"
+                    placeholder="Enter annual income"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         OTHER DETAILS
+    ========================== -->
+
+    <div
+        class="future-section"
+        onclick="toggleSection('other-details')"
+    >
+
+        <i class="fa-solid fa-ellipsis"></i>
+
+        <span>
+            Other Details
+        </span>
+
+        <i class="fa-solid fa-chevron-down arrow"></i>
+
+    </div>
+
+
+    <div
+        id="other-details"
+        class="expandable-content"
+    >
+
+        <div class="form-grid">
+
+
+            <!-- District -->
+
+            <div class="form-group">
+
+                <label>
+                    District
+                </label>
+
+                <input
+                    type="text"
+                    name="district"
+                    value="{{ person.district or '' }}"
+                    placeholder="Enter district"
+                />
+
+            </div>
+
+
+            <!-- State -->
+
+            <div class="form-group">
+
+                <label>
+                    State
+                </label>
+
+                <input
+                    type="text"
+                    name="state"
+                    value="{{ person.state or '' }}"
+                    placeholder="Enter state"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FORM ACTIONS
+    ========================== -->
+
+    <div class="form-actions">
+
+        <a
+            href="{{ url_for('citizens') }}"
+            class="reset-btn"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+            Cancel
+
+        </a>
+
+
+        <button
+            type="submit"
+            class="save-btn"
+        >
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Update Citizen
+
+        </button>
+
+    </div>
+
+
 </form>
 
-{% endblock %} {% block css %}
-<link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/add_citizen.css') }}"
-/>
 {% endblock %}

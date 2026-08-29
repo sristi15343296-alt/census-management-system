@@ -1,19 +1,311 @@
+/* =========================================
+   HOUSEHOLD PAGE
+========================================= */
+
+
+/* PAGE HEADER */
+
 .page-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+
 }
 
-.add-btn {
-  background-color: #111827;
-  color: white;
-  padding: 10px 18px;
-  text-decoration: none;
-  border-radius: 6px;
-  font-weight: bold;
+
+.page-header .page-title {
+
+    margin: 0;
+
+    font-size: 30px;
+
+    font-weight: 600;
+
+    color: #111827;
+
 }
 
-.add-btn:hover {
-  background-color: #777b84;
+
+.page-subtitle {
+
+    margin: 6px 0 0;
+
+    color: #777;
+
+    font-size: 14px;
+
+}
+
+
+
+/* =========================================
+   HOUSEHOLD TABLE
+========================================= */
+
+.table-container {
+
+    background: #ffffff;
+
+    padding: 25px;
+
+    border-radius: 14px;
+
+    border: 1px solid #e5e7eb;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.04);
+
+    overflow-x: auto;
+
+}
+
+
+.citizen-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+}
+
+
+.citizen-table th {
+
+    background: #111827;
+
+    color: #ffffff;
+
+    padding: 15px 16px;
+
+    text-align: left;
+
+    font-size: 13px;
+
+    font-weight: 500;
+
+    white-space: nowrap;
+
+}
+
+
+.citizen-table td {
+
+    padding: 15px 16px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    color: #4b5563;
+
+    font-size: 13px;
+
+}
+
+
+.citizen-table tbody tr {
+
+    transition: background 0.2s ease;
+
+}
+
+
+.citizen-table tbody tr:hover {
+
+    background: #f8fafc;
+
+}
+
+
+.citizen-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+
+
+/* =========================================
+   HOUSEHOLD HEAD
+========================================= */
+
+.household-head {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #111827;
+
+    font-weight: 500;
+
+}
+
+
+.household-icon {
+
+    width: 34px;
+
+    height: 34px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #eef4ff;
+
+    color: #2563eb;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    flex-shrink: 0;
+
+}
+
+
+
+/* =========================================
+   MEMBER BADGE
+========================================= */
+
+.member-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    background: #f0fdf4;
+
+    color: #15803d;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+
+.member-badge i {
+
+    font-size: 11px;
+
+}
+
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+
+    text-align: center;
+
+    padding: 45px !important;
+
+    color: #9ca3af !important;
+
+}
+
+
+.empty-state > i {
+
+    font-size: 35px;
+
+    margin-bottom: 10px;
+
+    color: #cbd5e1;
+
+}
+
+
+.empty-state p {
+
+    margin: 0 0 15px;
+
+    font-size: 13px;
+
+}
+
+
+.empty-add-btn {
+
+    display: inline-block;
+
+    padding: 9px 15px;
+
+    background: #2563eb;
+
+    color: #ffffff;
+
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    transition: 0.2s ease;
+
+}
+
+
+.empty-add-btn:hover {
+
+    background: #1d4ed8;
+
+}
+
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .page-header {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+    }
+
+
+    .page-header .add-btn {
+
+        width: 100%;
+
+        box-sizing: border-box;
+
+        text-align: center;
+
+    }
+
+
+    .table-container {
+
+        padding: 15px;
+
+    }
+
 }

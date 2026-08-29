@@ -1,54 +1,282 @@
-{% extends "base.html" %} {% block title %}Add Household{% endblock %} {% block
-content %}
+{% extends "base.html" %}
 
-<h1 class="page-title">Add Household</h1>
+{% block title %}Add Household{% endblock %}
 
-<form class="citizen-form" method="POST" action="/households/add">
-  <div class="form-section">
-    <h2>Household Details</h2>
 
-    <div class="form-grid">
-      <div>
-        <label>Household ID</label>
-        <input type="text" name="household_id" required />
-      </div>
+{% block css %}
 
-      <div>
-        <label>Head of Household</label>
-        <select name="head_of_household_id" required>
-          {% for person in persons %}
-          <option value="{{ person.id }}">
-            {{ person.full_name }} ({{ person.person_id }})
-          </option>
-          {% endfor %}
-        </select>
-      </div>
-      <div>
-        <label>Number of Members</label>
-        <input type="number" name="num_members" required />
-      </div>
-
-      <div>
-        <label>Address</label>
-        <input type="text" name="address" required />
-      </div>
-
-      <div>
-        <label>District</label>
-        <input type="text" name="district" required />
-      </div>
-
-      <div>
-        <label>State</label>
-        <input type="text" name="state" required />
-      </div>
-    </div>
-  </div>
-  <button class="save-btn">Save Household</button>
-</form>
-{% endblock %} {% block css %}
 <link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/add_citizen.css') }}"
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/add_citizen.css') }}"
 />
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
+<div class="citizen-page-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Add New Household
+        </h1>
+
+        <p class="page-subtitle">
+            Enter the details below to register a new household.
+        </p>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('households') }}"
+        class="back-btn"
+    >
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back to Households
+
+    </a>
+
+</div>
+
+
+
+<!-- =========================
+     HOUSEHOLD FORM
+========================= -->
+
+<form
+    class="citizen-form"
+    method="POST"
+    action="{{ url_for('add_household_page') }}"
+>
+
+
+    <!-- =========================
+         HOUSEHOLD DETAILS
+    ========================== -->
+
+    <div class="form-section">
+
+        <div class="section-heading">
+
+            <div class="section-icon">
+
+                <i class="fa-solid fa-house-user"></i>
+
+            </div>
+
+            <h2>
+                Household Details
+            </h2>
+
+        </div>
+
+
+        <div class="form-grid">
+
+
+            <!-- Household ID -->
+
+            <div class="form-group">
+
+                <label>
+                    Household ID <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="household_id"
+                    placeholder="Enter household ID"
+                    required
+                />
+
+            </div>
+
+
+
+            <!-- Head of Household -->
+
+            <div class="form-group">
+
+                <label>
+                    Head of Household <span>*</span>
+                </label>
+
+                <select
+                    name="head_of_household_id"
+                    required
+                >
+
+                    <option
+                        value=""
+                        selected
+                        disabled
+                    >
+                        Select head of household
+                    </option>
+
+
+                    {% for person in persons %}
+
+                    <option value="{{ person.id }}">
+
+                        {{ person.full_name }}
+                        ({{ person.person_id }})
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+
+            <!-- Number of Members -->
+
+            <div class="form-group">
+
+                <label>
+                    Number of Members <span>*</span>
+                </label>
+
+                <input
+                    type="number"
+                    name="num_members"
+                    min="1"
+                    placeholder="Enter number of members"
+                    required
+                />
+
+            </div>
+
+
+
+            <!-- Number of Rooms -->
+
+            <div class="form-group">
+
+                <label>
+                    Number of Rooms <span>*</span>
+                </label>
+
+                <input
+                    type="number"
+                    name="room_count"
+                    min="1"
+                    placeholder="Enter number of rooms"
+                    required
+                />
+
+            </div>
+
+
+
+            <!-- Address -->
+
+            <div class="form-group">
+
+                <label>
+                    Address <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="address"
+                    placeholder="Enter complete address"
+                    required
+                />
+
+            </div>
+
+
+
+            <!-- District -->
+
+            <div class="form-group">
+
+                <label>
+                    District <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="district"
+                    placeholder="Enter district"
+                    required
+                />
+
+            </div>
+
+
+
+            <!-- State -->
+
+            <div class="form-group">
+
+                <label>
+                    State <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    name="state"
+                    placeholder="Enter state"
+                    required
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FORM ACTIONS
+    ========================== -->
+
+    <div class="form-actions">
+
+        <a
+            href="{{ url_for('households') }}"
+            class="reset-btn"
+        >
+
+            <i class="fa-solid fa-xmark"></i>
+
+            Cancel
+
+        </a>
+
+
+        <button
+            type="submit"
+            class="save-btn"
+        >
+
+            <i class="fa-solid fa-floppy-disk"></i>
+
+            Save Household
+
+        </button>
+
+    </div>
+
+
+</form>
+
+
 {% endblock %}

@@ -206,13 +206,41 @@ def add_person(
     mobile,
     aadhaar,
     email,
+    religion,
+    caste,
+    marital_status,
+    disability,
+    education,
+    occupation,
+    annual_income,
 ):
     conn = get_connection()
     cursor = conn.cursor()
 
     query = """
-    INSERT INTO persons(person_id,full_name,dob,gender,age,aadhaar,mobile, email)
-    VALUES(%s, %s,%s, %s, %s, %s, %s,%s)
+        INSERT INTO persons
+        (
+            person_id,
+            full_name,
+            dob,
+            gender,
+            age,
+            aadhaar,
+            mobile,
+            email,
+            religion,
+            caste,
+            marital_status,
+            disability,
+            education,
+            occupation,
+            annual_income
+        )
+        VALUES (
+            %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s,
+            %s, %s, %s, %s, %s
+        )
     """
 
     values = (
@@ -224,12 +252,21 @@ def add_person(
         aadhaar,
         mobile,
         email,
+        religion,
+        caste,
+        marital_status,
+        disability,
+        education,
+        occupation,
+        annual_income,
     )
+
     cursor.execute(query, values)
+
     conn.commit()
+
     cursor.close()
     conn.close()
-
 
 def get_person_by_id(person_id):
     conn = get_connection()
@@ -385,6 +422,7 @@ def insert_household(
     household_id,
     head_of_household_id,
     num_members,
+    room_count,
     address,
     district,
     state,
@@ -398,17 +436,19 @@ def insert_household(
         household_id,
         head_of_household_id,
         num_members,
+        room_count,
         address,
         district,
         state
     )
-    VALUES (%s, %s, %s, %s, %s, %s)
+    VALUES (%s, %s, %s, %s, %s, %s, %s)
     """
 
     values = (
         household_id,
         head_of_household_id,
         num_members,
+        room_count,
         address,
         district,
         state,
@@ -420,8 +460,6 @@ def insert_household(
 
     cursor.close()
     conn.close()
-
-
 def get_all_births():
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
@@ -1672,4 +1710,25 @@ def get_user_by_username(username):
 
     return user
 
+def update_user_password(username, email, password_hash):
 
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    query = """
+        UPDATE users
+        SET password_hash = %s
+        WHERE username = %s
+        AND email = %s
+    """
+
+    cursor.execute(query, (password_hash, username, email))
+
+    conn.commit()
+
+    rows = cursor.rowcount
+
+    cursor.close()
+    conn.close()
+
+    return rows

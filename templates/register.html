@@ -23,6 +23,15 @@
             <p class="subtitle">
                 Register to access the Census Management System
             </p>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="flash-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
 
             {% if error %}
             <p style="color: red;">
@@ -72,9 +81,15 @@
 
                     <input
                     type="password"
+                    id="registerPassword"
                     name="password"
                     placeholder="Create a password"
                     required/>
+
+                    <i
+                    class="fa-solid fa-eye toggle-password"
+                    onclick="togglePassword('registerPassword',this)"
+                    ></i>
                 </div>
                 </div>
 
@@ -87,10 +102,15 @@
 
                     <input
                     type="password"
+                    id="registerConfirmPassword"
                     name="confirm_password"
                     placeholder="Confirm your password"
                     required
                     />
+                    <i
+                    class="fa-solid fa-eye toggle-password"
+                    onclick="togglePassword('registerConfirmPassword',this)"
+                    ></i>
                 </div>
                 </div>
 
@@ -115,5 +135,35 @@
         </div>
 
         </div>
+        ...
+
+<script>
+function togglePassword(id, icon){
+
+    const input = document.getElementById(id);
+
+    if(input.type === "password"){
+
+        input.type = "text";
+
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+
+    }
+
+    else{
+
+        input.type = "password";
+
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+
+    }
+
+}
+</script>
+
+</body>
+</html>
     </body>
     </html>

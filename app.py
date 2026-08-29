@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, redirect,session
+from flask import Flask, render_template, request, redirect,session, flash
 from functools import wraps
 from werkzeug.security import generate_password_hash,check_password_hash
 from analytics import get_analytics_data
@@ -55,6 +55,7 @@ from databases import (
     get_vehicle_by_id,
     update_vehicle,
     delete_vehicle,
+    update_user_password,
 )
 
 app = Flask(__name__)
@@ -85,9 +86,12 @@ def home():
             session["user_id"] = user["id"]
             session["username"] = user["username"]
 
+            flash(f"Welcome, {username}!", "success")
+
             return redirect("/dashboard")
 
-        return render_template("login.html", error="Invalid username or password")
+        flash("Invalid username or password.", "error")
+        return render_template("login.html")
 
     return render_template("login.html")
 
@@ -123,6 +127,13 @@ def add_citizen():
         aadhaar = request.form["aadhaar"]
         mobile = request.form["mobile"]
         email = request.form["email"]
+        religion = request.form["religion"]
+        caste = request.form["caste"]
+        marital_status = request.form["marital_status"]
+        disability = request.form["disability"]
+        education = request.form["education"]
+        occupation = request.form["occupation"]
+        annual_income = request.form["annual_income"]
 
         add_person(
             person_id,
@@ -133,7 +144,15 @@ def add_citizen():
             mobile,
             aadhaar,
             email,
+            religion,
+            caste,
+            marital_status,
+            disability,
+            education,
+            occupation,
+            annual_income
         )
+        flash("Citizen added successfully!", "success")
         return redirect("/citizens")
 
     return render_template("add_citizen.html")
@@ -192,6 +211,7 @@ def add_household_page():
         household_id = request.form["household_id"]
         head_of_household_id = request.form["head_of_household_id"]
         num_members = request.form["num_members"]
+        room_count = request.form["room_count"]
         address = request.form["address"]
         district = request.form["district"]
         state = request.form["state"]
@@ -200,6 +220,7 @@ def add_household_page():
             household_id,
             head_of_household_id,
             num_members,
+            room_count,
             address,
             district,
             state,
@@ -208,7 +229,6 @@ def add_household_page():
         return redirect("/households")
 
     return render_template("add_household.html", persons=persons)
-
 
 @app.route("/births")
 @login_required
@@ -847,6 +867,7 @@ def register():
 
         create_user(username, email, password_hash)
 
+        flash("Registration successful! Please log in.", "success")
         return redirect("/")
 
     return render_template("register.html")
@@ -858,6 +879,33 @@ def logout():
     session.clear()
 
     return redirect("/")
+
+@app.route("/forgot-password", methods=["GET", "POST"])
+def forgot_password():
+
+    if request.method == "POST":
+        username = request.form["username"]
+        email = request.form["email"]
+        password = request.form["password"]
+        confirm_password = request.form["confirm_password"]
+
+        if password != confirm_password:
+            return render_template(
+                "forgot_password.html", error="Passwords do not match"
+            )
+
+        password_hash = generate_password_hash(password)
+
+        rows = update_user_password(username, email, password_hash)
+
+        if rows == 0:
+            return render_template(
+                "forgot_password.html", error="Invalid username or email"
+            )
+
+        return redirect("/")
+
+    return render_template("forgot_password.html")
 
 
 if __name__ == "__main__":

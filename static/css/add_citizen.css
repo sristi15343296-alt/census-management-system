@@ -1,91 +1,462 @@
-.page-title {
-  margin-bottom: 30px;
+/* =========================================
+   ADD CITIZEN PAGE
+========================================= */
+
+.citizen-page-header {
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 30px;
 }
+
+.page-title {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 600;
+}
+
+.page-subtitle {
+    margin: 6px 0 0;
+    color: #777;
+    font-size: 14px;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    text-decoration: none;
+    padding: 10px 16px;
+
+    border: 1px solid #ddd;
+    border-radius: 8px;
+
+    color: #555;
+    background: #fff;
+
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    background: #f3f4f6;
+    border-color: #ccc;
+}
+
+
+/* =========================================
+   FORM
+========================================= */
 
 .citizen-form {
-  max-width: 700px;
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    width: 100%;
+    max-width: 1100px;
 }
 
+
+/* =========================================
+   FORM CARD
+========================================= */
+
+.form-section {
+    width: 100%;
+    box-sizing: border-box;
+
+    background: #fff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    padding: 28px;
+    margin-bottom: 20px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =========================================
+   SECTION HEADING
+========================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.section-heading h2 {
+    margin: 0;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.section-icon {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eef4ff;
+    border-radius: 10px;
+
+    color: #2563eb;
+    font-size: 18px;
+}
+
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.form-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 22px 28px;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
 .form-group {
-  display: flex;
-  flex-direction: column;
-  margin-bottom: 20px;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
 }
 
 .form-group label {
-  font-weight: 600;
-  margin-bottom: 8px;
+    margin-bottom: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: #333;
 }
+
+.form-group label span {
+    color: #e63946;
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
 
 .form-group input,
 .form-group select {
-  padding: 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 16px;
+    width: 100%;
+    height: 46px;
+
+    box-sizing: border-box;
+
+    padding: 0 14px;
+
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+
+    background: #fff;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
 }
 
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #2563eb;
+
+    box-shadow:
+        0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #aaa;
+}
+
+
+/* =========================================
+   EXPANDABLE SECTION HEADER
+========================================= */
+
+.future-section {
+    width: 100%;
+    max-width: 1100px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 18px 22px;
+
+    margin-bottom: 10px;
+
+    background: #fff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    color: #444;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.future-section:hover {
+    background: #f8faff;
+    border-color: #2563eb;
+}
+
+
+/* LEFT ICON */
+
+.future-section > i:first-child {
+    width: 20px;
+
+    color: #2563eb;
+
+    text-align: center;
+}
+
+
+/* TEXT */
+
+.future-section span {
+    flex: 1;
+}
+
+
+/* ARROW */
+
+.future-section .arrow {
+    margin-left: auto;
+
+    color: #888;
+
+    font-size: 13px;
+
+    transition: transform 0.25s ease;
+}
+
+
+/* =========================================
+   EXPANDABLE CONTENT
+========================================= */
+
+.expandable-content {
+    width: 100%;
+    max-width: 1100px;
+
+    box-sizing: border-box;
+
+    display: none;
+
+    padding: 24px 28px;
+
+    margin-top: -10px;
+    margin-bottom: 15px;
+
+    background: #fff;
+
+    border: 1px solid #e5e7eb;
+    border-top: none;
+
+    border-radius: 0 0 12px 12px;
+}
+
+
+/* WHEN OPEN */
+
+.expandable-content.show {
+    display: block;
+}
+
+
+/* =========================================
+   EXPANDED SECTION FORM GRID
+========================================= */
+
+.expandable-content .form-grid {
+    width: 100%;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px 28px;
+}
+
+
+/* INPUTS INSIDE EXPANDED AREA */
+
+.expandable-content input,
+.expandable-content select {
+    width: 100%;
+    height: 46px;
+
+    box-sizing: border-box;
+
+    padding: 0 14px;
+
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+
+    outline: none;
+}
+
+
+/* =========================================
+   EXPANDED HEADER CONNECTION
+========================================= */
+
+.future-section:has(+ .expandable-content.show) {
+    margin-bottom: 0;
+
+    border-radius: 12px 12px 0 0;
+
+    border-bottom: none;
+}
+
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.form-actions {
+    width: 100%;
+    max-width: 1100px;
+
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.reset-btn,
 .save-btn {
-  background: #111627;
-  color: white;
-  border: none;
-  padding: 14px 24px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-  font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    border: none;
+    border-radius: 8px;
+
+    padding: 13px 22px;
+
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+/* RESET */
+
+.reset-btn {
+    background: #f1f3f5;
+    color: #555;
+}
+
+.reset-btn:hover {
+    background: #e2e6ea;
+}
+
+
+/* SAVE */
+
+.save-btn {
+    background: #2563eb;
+    color: #fff;
 }
 
 .save-btn:hover {
-  background: #6d90ef;
+    background: #1d4ed8;
 }
 
-<div class="form-section">
-    <h2>Personal Information</h2>
 
-    <!-- Person ID -->
-    <!-- Full Name -->
-    <!-- DOB -->
-    <!-- Gender -->
-    <!-- Age -->
-</div>
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-<div class="form-section">
-    <h2>Identity Details</h2>
+@media (max-width: 800px) {
 
-    <!-- Aadhaar -->
-    <!-- Religion -->
-    <!-- Caste -->
-</div>
+    .citizen-page-header {
+        flex-direction: column;
+        align-items: flex-start;
 
-<div class="form-section">
-    <h2>Education & Employment</h2>
+        gap: 15px;
+    }
 
-    <!-- Education -->
-    <!-- Occupation -->
-    <!-- Annual Income -->
-</div>
+    .form-grid,
+    .expandable-content .form-grid {
+        grid-template-columns: 1fr;
+    }
 
-<div class="form-section">
-    <h2>Contact Information</h2>
+    .form-section,
+    .expandable-content {
+        padding: 20px;
+    }
 
-    <!-- Mobile -->
-    <!-- Email -->
-    <!-- District -->
-    <!-- State -->
-</div>
+    .form-actions {
+        justify-content: stretch;
+    }
 
-<div class="form-section">
-    <h2>Other Details</h2>
+    .reset-btn,
+    .save-btn {
+        flex: 1;
+    }
+}
 
-    <!-- Marital Status -->
-    <!-- Disability -->
-</div>
-
-<button class="save-btn">
-    Save Citizen
-</button>

@@ -1,41 +1,185 @@
-{% extends "base.html" %} {% block title %} Households {% endblock %} {% block
-content %}
+{% extends "base.html" %}
+
+{% block title %}Households{% endblock %}
+
+
+{% block css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/citizens.css') }}"
+/>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/household.css') }}"
+/>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================
+     PAGE HEADER
+========================= -->
+
 <div class="page-header">
-  <h1 class="page-title">Households</h1>
-  <a href="{{url_for('add_household_page')}}" class="add-btn">+Add Household</a>
-</div>
-<div class="table-container">
-  <table class="citizen-table">
-    <thead>
-      <tr>
-        <th>Head Name</th>
-        <th>Members</th>
-        <th>Address</th>
-        <th>District</th>
-        <th>State</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for household in households %}
-      <tr>
-        <td>{{ household.full_name }}</td>
-        <td>{{ household.num_members }}</td>
-        <td>{{ household.address }}</td>
-        <td>{{ household.district }}</td>
-        <td>{{ household.state }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+
+    <div>
+
+        <h1 class="page-title">
+            Household Management
+        </h1>
+
+        <p class="page-subtitle">
+            Manage and view registered household information.
+        </p>
+
+    </div>
+
+
+    <a
+        href="{{ url_for('add_household_page') }}"
+        class="add-btn"
+    >
+
+        <i class="fa-solid fa-plus"></i>
+
+        Add Household
+
+    </a>
+
 </div>
 
-{% endblock %} {% block css %}
-<link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/citizens.css') }}"
-/>
-<link
-  rel="stylesheet"
-  href="{{ url_for('static', filename='css/household.css') }}"
-/>
+
+
+<!-- =========================
+     HOUSEHOLD TABLE
+========================= -->
+
+<div class="table-container">
+
+    <table class="citizen-table">
+
+        <thead>
+
+            <tr>
+
+                <th>
+                    Head of Household
+                </th>
+
+                <th>
+                    Members
+                </th>
+
+                <th>
+                    Address
+                </th>
+
+                <th>
+                    District
+                </th>
+
+                <th>
+                    State
+                </th>
+
+            </tr>
+
+        </thead>
+
+
+        <tbody>
+
+            {% for household in households %}
+
+            <tr>
+
+                <td>
+
+                    <div class="household-head">
+
+                        <div class="household-icon">
+
+                            <i class="fa-solid fa-user"></i>
+
+                        </div>
+
+                        <span>
+                            {{ household.full_name }}
+                        </span>
+
+                    </div>
+
+                </td>
+
+
+                <td>
+
+                    <span class="member-badge">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        {{ household.num_members }}
+
+                    </span>
+
+                </td>
+
+
+                <td>
+                    {{ household.address }}
+                </td>
+
+
+                <td>
+                    {{ household.district }}
+                </td>
+
+
+                <td>
+                    {{ household.state }}
+                </td>
+
+            </tr>
+
+
+            {% else %}
+
+            <tr>
+
+                <td
+                    colspan="5"
+                    class="empty-state"
+                >
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <p>
+                        No households registered yet.
+                    </p>
+
+                    <a
+                        href="{{ url_for('add_household_page') }}"
+                        class="empty-add-btn"
+                    >
+                        Add First Household
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
 {% endblock %}

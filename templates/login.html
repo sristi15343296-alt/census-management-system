@@ -68,6 +68,19 @@
           <p class="subtitle">
             Login to continue to the Census Management System
           </p>
+          
+          {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+              {% for category, message in messages %}
+                  <div class="flash-message {{ category }}">
+                      {{ message }}
+                  </div>
+              {% endfor %}
+          {% endif %}
+          {% endwith %}
+
+          
+
 
           <form method="POST" action="{{url_for('home')}}">
             <div class="input-group">
@@ -92,10 +105,15 @@
 
                 <input
                   type="password"
+                  id="loginPassword"
                   name="password"
                   placeholder="Enter your password"
                   required
                 />
+                <i
+                  class="fa-solid fa-eye toggle-password"
+                  onclick="togglePassword('loginPassword',this)"
+                ></i>
               </div>
             </div>
 
@@ -105,7 +123,7 @@
                 Remember Me
               </label>
 
-              <a href="#">Forgot Password?</a>
+              <a href="{{ url_for('forgot_password') }}">Forgot Password?</a>
             </div>
 
             <button type="submit">
@@ -122,5 +140,22 @@
         </div>
       </div>
     </div>
-  </body>
+    <script>
+
+      function togglePassword(id, icon){
+          const input = document.getElementById(id);
+          if(input.type === "password"){
+              input.type = "text";
+              icon.classList.remove("fa-eye");
+              icon.classList.add("fa-eye-slash");
+          }
+          else{
+              input.type = "password";
+              icon.classList.remove("fa-eye-slash");
+              icon.classList.add("fa-eye");
+          }
+      }
+
+</script>
+</body>
 </html>
